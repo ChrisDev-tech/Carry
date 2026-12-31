@@ -1,12 +1,31 @@
-# Carry
+# Carry — Portable Local AI with AutoFit
 
-Portable, hardware-adaptive local coding assistant for Linux x86-64.
-Carry combines a native terminal interface, offline GGUF inference, hardware
-planning and explicitly scoped agent tools. It runs on suitable CPU-only
-machines as well as compatible GPU systems. Actual model support and sustained
-performance depend on the selected engine and hardware.
+**Take your AI from one Linux PC to the next on a USB drive.** Carry runs
+your own GGUF model locally in the terminal. Get help writing code, testing
+software and learning new skills, even in an air-gapped lab.
 
-[Nederlandse uitleg](LEESMIJ.md) · [User manual](Carry-Manual.txt) · [Build and test](#build-and-test) · [Packaging](PACKAGING.md)
+**[Download Carry for Linux x86-64](https://github.com/ChrisDev-tech/Carry/releases/latest/download/Carry.AppImage)** · [SHA-256 checksum](https://github.com/ChrisDev-tech/Carry/releases/latest/download/Carry.AppImage.sha256) · [Release notes](https://github.com/ChrisDev-tech/Carry/releases/latest) · [Nederlands](LEESMIJ.md)
+
+## AutoFit adapts to your hardware
+
+Moving from a GPU workstation to a CPU-only laptop? **AutoFit** checks the
+available CPU resources, RAM and GPU memory at startup. It chooses how much of the
+model to run on the GPU and sets the context window and output budget.
+If no suitable GPU is available, Auto mode falls back to the CPU. You can
+take the same model with you as long as it fits in the new machine's memory.
+
+## Local AI for offline and air-gapped use
+
+Copy `Carry.AppImage` to a USB drive and put a compatible `.gguf` file in a
+`models` folder beside it. The AppImage supports CPU and Vulkan GPU inference.
+Local inference needs no internet connection, cloud account or API key.
+
+For classroom use, software testing or authorized red team training, prepare
+the model and required tools before entering the lab. Use an approved, writable USB drive
+and a Linux x86-64 PC that allows programs to run from it. Carry can access
+websites on request, so network isolation is up to the lab.
+
+[User manual](Carry-Manual.txt) · [Build and test](#build-and-test) · [Packaging](PACKAGING.md)
 
 ## Getting started
 

@@ -1,7 +1,33 @@
-# Carry voor Linux x86-64
+# Carry — Draagbare lokale AI met AutoFit
 
-Carry is een draagbare lokale programmeerassistent. De originele ontwikkeling
-is in december 2026 begonnen met ondersteuning van ChatGPT en Codex.
+**Neem je AI op een USB-stick mee van de ene Linux-pc naar de andere.**
+Carry helpt je in de terminal bij het programmeren, testen en leren.
+Je eigen GGUF-model draait lokaal, ook in een afgesloten lab.
+
+**[Download Carry voor Linux x86-64](https://github.com/ChrisDev-tech/Carry/releases/latest/download/Carry.AppImage)** · [SHA-256-controlesom](https://github.com/ChrisDev-tech/Carry/releases/latest/download/Carry.AppImage.sha256) · [Versie-informatie](https://github.com/ChrisDev-tech/Carry/releases/latest) · [English](README.md)
+
+## AutoFit past zich aan de hardware aan
+
+Wissel je van een werkstation met GPU naar een laptop met alleen een CPU?
+Bij het starten controleert **AutoFit** de beschikbare CPU-capaciteit,
+het werkgeheugen en het videogeheugen. Op basis daarvan kiest Carry welk deel
+van het model op de GPU draait en stelt het de contextlengte en antwoordlimiet in.
+Zonder geschikte GPU schakelt de automatische modus over op de CPU.
+Je kunt hetzelfde model meenemen zolang het in het geheugen van de nieuwe pc past.
+
+## Lokale AI voor offline gebruik en air-gapped labs
+
+Zet `Carry.AppImage` op een USB-stick en maak ernaast een map `models` aan.
+Zet een geschikt `.gguf`-bestand in die map. De AppImage ondersteunt
+de CPU en geschikte GPU's via Vulkan. Het model draait lokaal zonder internet,
+cloudaccount of API-sleutel.
+
+Zet voor onderwijs, softwaretests of een geautoriseerde red-teamtraining
+het model en de benodigde hulpmiddelen vooraf klaar. Gebruik een goedgekeurde, beschrijfbare
+USB-stick. De Linux-pc (x86-64) moet programma's vanaf die stick kunnen starten.
+Carry kan op verzoek websites ophalen. Het lab zorgt voor de netwerkisolatie.
+
+## Aan de slag
 
 **Vanuit de broncode** volg je de [bouwinstructies](README.md#build-and-test).
 Voer daarna `./Carry /doctor` of `./Carry --config` uit. Met een lokale API
@@ -36,3 +62,5 @@ De actuele Engelse gebruikershandleiding staat in
 
 Bewaar een werkende installatie, runtime en model tot de nieuwe kandidaat
 de regressietests én de praktijktest op de betreffende laptop heeft doorstaan.
+
+De ontwikkeling van Carry begon in december 2026 met ondersteuning van ChatGPT en Codex.
