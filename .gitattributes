@@ -1,0 +1,3 @@
+# Keep Linux scripts, patches and generated source maps byte-stable.
+* text=auto eol=lf
+*.png binary

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Carry CPU only
+Comment=Local GGUF assistant for the terminal (CPU only)
+Exec=Carry
+Icon=carry
+Terminal=true
+Categories=Utility;

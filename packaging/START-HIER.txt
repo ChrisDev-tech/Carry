@@ -1,0 +1,31 @@
+CARRY — PORTABLE LOCAL CODING ASSISTANT (Linux x86-64)
+
+Keep your original Carry project, existing engines and GGUF files unchanged.
+One Carry.AppImage runs on both CPU and compatible GPU hosts.
+
+  ./Carry.AppImage --config
+  ./Carry.AppImage --cpu-only --config
+
+AutoFit skips GPUs below 2048 MiB total VRAM and identified integrated
+adapters using shared memory. It still checks available memory. Use
+--cpu-only as the first argument to skip GPU discovery and Strata entirely.
+A GGUF model is required for local inference. Strata remains optional and
+external. If FUSE is unavailable, prepend --appimage-extract-and-run.
+Normal sessions and automatic fallback share TempFiles Carry beside the
+AppImage. Explicit --cpu-only sessions use its cpu/ subdirectory.
+Standalone project builds place it beside the project folder instead.
+Moving only the application starts clean. CARRY_DATA is an explicit override.
+Legacy files are left untouched; no old settings are copied. Keep your models
+and engine-pack outside the temporary directory. If an older installation
+stored actual GGUFs or engines there, preserve those files before cleanup.
+
+Steer during work by typing a message and pressing Enter. A running tool
+finishes first. Approval prompts and private terminals keep their own input.
+Carry allows 64 consecutive calls with the same tool and arguments by default.
+A different step resets the counter. Only excess repeats are skipped.
+Use /steps 32 to lower this session's limit. Use Steer or Ctrl-C to redirect or stop.
+
+Use /read for read-only inspection, /work for project edits, /build for ordinary
+tests, and /online for intentional web tasks. Updates default to NO. /tty opens
+a human-operated terminal; no input or output returns to the AI. Decision
+Mode does not grant tool permissions.

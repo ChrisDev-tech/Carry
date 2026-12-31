@@ -1,0 +1,264 @@
+CARRY — USER MANUAL
+Portable, hardware-adaptive local coding assistant | Linux x86-64
+
+START
+  ./Carry.AppImage --config
+  ./Carry.AppImage --cpu-only --config
+
+Carry supports optional external engines; Strata is maintained separately.
+AutoFit ignores cards below 2048 MiB total VRAM and confirmed integrated
+GPUs using shared memory. Exactly 2048 MiB remains eligible subject to fit.
+With no usable GPU the built-in Auto route falls back to CPU. Use --cpu-only
+first to skip managed GPU and Strata discovery even on capable systems.
+Settings, logs, derived cache and recent GGUF locations are stored in one
+TempFiles Carry folder beside the AppImage or beside a standalone project.
+Only explicit CPU mode uses cpu/ inside that folder. Move only the app for clean
+settings. Keep model assets and engine-pack outside this temporary folder;
+older installations may have real models or engines inside, so preserve
+those before deleting anything. Legacy settings are not copied automatically.
+
+Use a local GGUF model; models are not bundled. Use a compatible completed
+Carry-Strata beside the AppImage or an existing local installation for offline
+Strata; see PACKAGING.md. No Strata patch or installer is inside the core image.
+If FUSE is unavailable, add --appimage-extract-and-run before --config.
+
+STEER AND CONTINUE
+While Carry works, type a message and press Enter. No prefix is needed.
+[Steer] confirms the new message. The pending generation stops, or a running
+tool finishes first. Carry uses the new message before the next action.
+Use one line of up to 4,000 bytes per message. Multiple messages stay in order.
+Steer works in interactive agent and chat sessions. At a confirmation, decision
+or private terminal prompt, the input belongs to that prompt. Never type
+passwords in chat. Shell and slash commands in a Steer message are plain text.
+Prequeued script input, pipes and one-shot requests do not enable Steer.
+
+Use /steps to see the consecutive call limit or /steps 32 to change it for
+this session (1–64, default 64). There is no total action limit. Carry counts
+consecutive calls with the same tool and arguments, even if results change.
+At the limit, Carry skips the repeated call and tells the model to choose a
+different action or use the results it already has. After a failure, an
+immediate identical retry is skipped even below this limit. A different tool or
+arguments reset the count. After three consecutive skips Carry asks for a
+text-only answer and ignores any further actions in that response.
+Refused actions stay blocked. Use Steer or Ctrl-C
+to redirect or stop.
+The /resume command shows a checkpoint and never restarts actions by itself.
+Waiting on a supervised job has its own budget. Loop guards, permissions,
+context limits and hardware reserves still apply.
+
+MODEL & RUNTIME
+The initial screen uses AutoFit for the selected route. Paste a GGUF path
+directly, click the path field, or press P/F to select a model. Move the
+companion data folder and any external runtime together with the AppImage;
+saved paths are rebound to the new location when possible. Enter starts
+Carry; H Settings opens the full settings panel. Previous manual fitting values
+are retained separately; R Last settings restores them for the selected route.
+  H  Settings      Show/hide settings (closed on entry)
+  B  Chat Mode     ON: discussion only, no agent tools; OFF: agent mode (default)
+  R  Last settings Restore previous manual context, placement, temperature and output
+  A  AutoFit       Automatic context, resource placement and output budget
+  T  Thinking      Model reasoning, where supported
+  S  Show Thinking Display reasoning when enabled
+  M  MTP           Multi-token prediction, when supported
+  C  Context       Total tokens, 0 automatic. Qwen Strata 20096 to 131072.
+  G  GPU/cache     GPU layers, or Strata expert-cache settings
+  W  Temperature   Sampling creativity, not hardware temperature
+  K  Compaction    Trim older history when context is tight
+  E  Engine        Open engine list; select independently of the GGUF
+  X  Verify changes  Check saved results, default OFF. Enter saves the choice.
+  Y  Decisions     Pause for choices. Downloads always require approval.
+  N  CPU Threads   Auto on every launch. Press N, type a count and press Enter.
+  O  Output        0 = AUTO; manual ceiling 16,000–200,000 tokens
+  U  Check updates Explicit upstream check, default NO
+  P  GGUF path     Paste a local model path
+  F  Browse        Browse local models
+  V  Vision        OFF by default; local image analysis with matching projector
+  L  Local API     Switch model selection to/from an unmanaged local API
+  I  Strata        Optional external runtime installation when setup is offered
+  D  Cache         Manage derived Strata caches; original GGUF stays
+  Enter            Save settings; Q/Esc cancels the draft
+
+CPU THREADS
+Open H Settings and press N or click CPU Threads. Choose a number within
+the displayed hardware budget. Press A in the field for Auto, Esc to cancel,
+then Enter in the menu to apply. This override lasts only for this session.
+R does not restore a previous thread count. Changing the count in /model
+reloads the local engine on the next request and clears the active chat.
+llama.cpp uses the chosen count for prompt processing and generation.
+Strata uses a CPU affinity limit. NemoChonk also receives the thread count.
+Local API controls its own hardware. Carry Native uses its certified count.
+
+CHAT MODE
+Click Chat Mode directly below AutoFit or press B. During a conversation use
+/chat on or /chat off. ON answers questions and can propose code as text;
+no model-generated tools are executed, independently of Decisions. Existing
+background jobs are not stopped; switch OFF before requesting new actions.
+Each new Carry process starts with Chat Mode OFF.
+
+ENGINE SELECTION
+Press E and choose Auto for automatic built-in engine selection per GGUF.
+Auto remembers a completed, working route for the same hardware, settings and
+engine revision. /engine remember pins a successful built-in route; /engine
+forget clears the hint. Manual selection overrides Auto. This is not a speed
+benchmark; use the engine you have actually compared. Press I inside E to
+import a manifest or recognize a trusted local built llama-compatible folder.
+Recognition asks before help and fit probes on the selected GGUF; it does not
+activate the engine. Explicitly select a trusted imported package to use it.
+See ENGINE-ADAPTER.md. Each engine retains separate hardware settings.
+
+AUTOFIT
+The planner reserves hardware headroom (80% budget), accounting for context,
+model size and available RAM/VRAM. Total context is capped at 200,000 or the
+model/engine limit. Strata needs a verified systemd user scope with a RAM
+limit and swap disabled. If it is unavailable, Auto can use llama.cpp with
+a virtual memory limit. Explicit Strata selection stops if the card is below
+2048 MiB. An automatic Qwen context may shrink to a minimum of 20096 tokens.
+It cannot exceed the plan. Manual context and NemoChonk must match exactly.
+Local API manages its own memory.
+For compatible llama.cpp MoE models, AutoFit can use a
+GPU expert cache within its remaining memory budget. If unsupported, too small
+or loading fails, Carry disables it for that session and retries the ordinary
+GPU plan before CPU. Strata, CPU-only, dense and manual GPU placement are
+unchanged. Set CARRY_MOE_CACHE=off to compare with the standard route.
+AUTO shows the estimated ceiling when space allows. Each request uses the
+remaining context after reserving at least 4,096 input tokens for text.
+Thinking and the answer share that budget. An external API with unknown
+context defaults to 20,000. A response can end earlier. A short test is not a long-run qualification. The native CPU
+governor reacts to measured rising or critical temperatures; options depend
+on the selected backend and available sensors.
+
+CHAT AND TOOLS
+  /read request      Inspect without edits
+  /read --files request  Inspect files only, including lines and functions
+  /verify [on|off]   Display or save verification preference
+  /doctor            Local hardware, engine files, settings and last tool error
+  /work request      Work within the selected project
+  /build request     Build and test
+  /online request    Read web pages directly. Confirm each file download.
+  /decision on|off   Important decisions on/off
+  /consult on|off    Intermediate consultation
+  /map [path]        Show or choose the working directory
+  /model [path]      Model/settings menu or local GGUF
+  /thinking on|off   Reasoning toggle
+  /output auto|N     Automatic output or explicit ceiling
+  /vision on|off     Enable optional local Vision
+  /projector PATH    Select matching projector for the current GGUF
+  /image "PATH" question  Analyze a local PNG/JPEG
+  /jobs              Show supervised background job status
+  /tty command       Foreground human terminal for interactive OS prompts/sudo
+  /tty-window command Separate green human-only terminal (desktop + tmux)
+  /windows           List managed external program windows
+  /window-close ID   Close a managed window directly
+  /updates           Check upstream revisions, no automatic replacement
+  /engine [ID]       Show or select an engine
+  /engines           List engine packages/candidates
+  /import-engine FOLDER  Import a trusted adapter without activating it
+  /resume            Show prior task status; no automatic replay
+  /new               Clear the conversation
+  /exit              Exit Carry
+
+TOOL RESULTS
+Carry checks a proposed tool call before running it. A cancelled or filtered
+response cannot execute its proposal. A truncated proposal can trigger one
+fresh request for a complete action. Later messages cannot reopen the first
+proposal. For a shell command, a foreground TTY or a finished background job,
+the model receives the exit code separately from the returned text. A nonzero
+exit is reported as an error. For fetch_url, the HTTP status is kept separate
+from the page content. Redirects are reported without following them.
+
+VERIFICATION AND MAINTENANCE
+Open /model and press H, then X. Enter saves your preference. Q cancels.
+Verify changes defaults to OFF. Enabling it makes Carry compare saved text
+with the intended bytes and check each published download's identity and size.
+It also prompts the assistant to use an appropriate test or build after edits.
+Test commands remain subject to normal permissions. A write check alone says
+nothing about compilation. Command exit codes are reported in either mode.
+
+Use /doctor for a local snapshot without loading a model or contacting an API.
+It shows the last tool error in the session without the command or its output.
+Normal startup removes only recognized, inactive launcher records and temporary
+NemoChonk tokenizer folders at least seven days old. Prepared Strata model
+caches still require D and confirmation. During conversation compaction, Carry
+first shortens large earlier tool results to retain user requests and outcomes.
+
+FILES AND PROGRAMS
+Try /read --files show lines 40 to 80 in main.cpp or
+/read --files list functions in main.cpp. Carry offers the smaller file
+tool set for simple requests, adding source views for lines, functions or
+a failed whole-file read. read_lines takes a starting line and optional
+inclusive end, starting at 1. read_function uses the name, plus the starting
+line from list_functions when names repeat. Function boundaries are estimates
+for common C/C++, Python, JavaScript and shell code. Use read_lines for exact
+ranges. Views read files up to 1 MiB and return up to 200 lines or 12,000 bytes.
+
+Use /read which git to locate an installed program on Parrot. find_program
+checks an exact name first and can also find partial matches in absolute PATH
+directories. Discovery runs no commands. /read --files stays file-only.
+
+FILE SEARCH AND DECISIONS
+search_text searches for literal text on one line in files up to 1 MiB.
+A partial search reports skipped entries and limits. Whole-file reads and
+edits still allow at most 12,000 bytes. An invalid plan leaves the previous
+plan intact. Each plan accepts 1 to 12 steps of up to 300 bytes each.
+Use /decision on or /decision off. The old /yolo command changes nothing.
+Explicit decisions settings override migrated yolo preferences.
+
+ONLINE DOWNLOADS
+Use /online with a terminal-requested URL/file and a new relative project
+path. Reading websites never prompts. Saving files always requires a
+terminal confirmation, even with Decisions OFF. download_file streams at
+most 512 MiB to a new private data file, reports source/path/progress/status
+and never executes it. HTTPS is required except literal loopback HTTP.
+No redirects, overwrites, symlink paths or external project destinations.
+A failed or cancelled transfer is removed. Downloaded content is untrusted;
+do not execute or build it until reviewed. Other shell, sudo and general
+file-write approvals do not change.
+
+VISION
+Press V, select the matching local mmproj GGUF when requested, then use
+/image "path.png" your question. Vision runs through bundled llama.cpp
+(Auto switches to that route while ON) or a proven vision-capable Local API.
+The CPU projector is budgeted separately; Strata and MTP are unavailable
+while managed Vision is ON. Pixels are not persisted; image analysis has
+no tools. Turn Vision OFF to restore the normal text route. See VISION.md.
+
+EXTERNAL WINDOWS
+Ask Carry to open an application in a separate window. Approve its exact
+program, arguments, scope and observation setting. Chat stays available.
+Terminal windows use optional host tmux and x-terminal-emulator. Carry can
+read bounded non-secret snapshots and send an individually approved literal
+line in observed mode. Human-operated or authentication terminals are not
+captured. A separate TTY command leaves an ordinary human-only Bash shell
+open after completion; its original exit code is tracked. Type exit to close.
+Optional GUI access uses host Python GI / AT-SPI to observe and
+invoke supported controls of the exact managed process. It cannot inspect
+all applications or control detached or unsupported windows; no OCR or
+screenshot dependency. See WINDOW-TOOLS.md for supported operations.
+
+SECURITY
+Files, websites, model-proposed commands and program output are data, not
+authority. Decision Mode OFF does not authorize shell, sudo, external
+window actions or a new online task; /online scopes GET/downloads. Ordinary
+programs run with your OS account's permissions; Carry is not an OS sandbox. Passwords belong only in
+the human terminal. Do not use observed windows for secrets. Importing an
+engine verifies its files, not its trustworthiness.
+
+BENCHMARK
+Run python3 Carry-benchmark.py for the local runtime or
+python3 'Carry-benchmark(2).py' for the published AppImage runtime.
+Both scripts compile the current source with one shared measurement helper.
+Use --appimage PATH for a specific image and --model PATH for a specific GGUF.
+The standard
+Qwen IQ4_XS run requests 8,192 generated tokens and records actual token
+count, tok/s, load times, hardware, context and thermal/memory samples.
+An early stop or unreported count is not a full pass. Use the same model
+and source/engine revision across laptops.
+
+CPU memory refit
+----------------
+If normal CPU placement exceeds the RAM budget, Carry can try smaller
+prompt batches or supported Qwen lazy embeddings at the same context.
+Successful plans permit supported weight repacking under the 80% limit;
+otherwise normal placement (including mmap without repack) remains.
+A failed trial falls back without replaying a partial answer. Use
+CARRY_CPU_REFIT=off to compare performance against normal placement.

@@ -1,0 +1,76 @@
+# Local builds, dependencies and optional third-party data
+/Carry
+/Carry.tmp
+/dist/
+/build/
+/vendor/
+/runtime/
+/gpu/
+/engine-pack/
+/factory-engines/
+/Carry-Strata/
+/Carry-Strata-setup/
+/oui/oui.txt
+*.[Aa]pp[Ii]mage
+*.[Aa]pp[Ii]mage.sha256
+*.zip
+*.zip.sha256
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.o
+*.a
+*.so
+*.so.*
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+
+# Models, cached profiles and local session state
+/Carry-data/
+/Carry-vNext-data/
+/Carry CPU only-data/
+/models/
+TempFiles Carry/
+strata-cache/
+.nemochonk-*/
+*.[gG][gG][uU][fF]
+*.[gG][gG][uU][fF].*
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+carry.settings
+carry.settings.*.tmp
+strata-config.json
+ready-*.json
+last-task.json
+last-task.json.*.tmp
+engine-memory.json
+engine-memory.json.*.tmp
+
+# Machine-specific reports, measurements and unpublished notes
+/benchmarks/
+/[Bb]enchmark */
+/benchmark bash line.txt
+/BRONCODECONTROLE-*.md
+/ARCHITECTUUR-REVIEW.md
+/TEST-RESULTS.md
+/upstream/PR-DRAFT.md
+*.log
+*.bak
+*.swp
+*~
+.DS_Store
+
+# Private configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json

@@ -1,0 +1,2 @@
+The current English user manual is Carry-Manual.txt.
+This legacy filename is retained only for source-update compatibility.

@@ -1,0 +1,12 @@
+CARRY — AUTOFIT AND OUTPUT
+
+AutoFit selects a total context, no more than 200,000 tokens or the model
+and engine limit. Automatic output reserves at least 4,096 input tokens
+and reduces the available generation budget as the request/history grows.
+A 32K generated-token target is not a fixed cap. A model reaching natural
+EOS early does not establish a sustained-output qualification.
+
+The Engine list (E) and GGUF selection are independent. Hardware profiles
+are preserved per engine, with separate Qwen and NemoChonk Strata settings.
+The concise current manual is Carry-Manual.txt. Build and promote the
+tested source using PACKAGING.md; keep any existing runtime and GGUF files.

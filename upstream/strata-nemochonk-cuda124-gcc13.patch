@@ -1,0 +1,20 @@
+--- a/engine/src/nemochonk/CMakeLists.txt
++++ b/engine/src/nemochonk/CMakeLists.txt
+@@ -159,6 +159,17 @@
+ if(CMAKE_CUDA_ARCHITECTURES MATCHES "(^|;)(61)([-;]|$)")
+   list(APPEND _nc_cuda_extra_flags -Wno-deprecated-gpu-targets)
+ endif()
++# nvcc 12.4 with GCC 13 can fail to parse unused AMX tile builtins.
++# Scope the optional workaround to CUDA; host CPU translation units retain AMX.
++option(NEMOCHONK_CUDA124_GCC13_AMX_WORKAROUND "Skip unused GCC AMX tile intrinsics in CUDA 12.4" OFF)
++if(NEMOCHONK_CUDA124_GCC13_AMX_WORKAROUND)
++  if(NOT _nc_is_x86 OR NEMOCHONK_HIP OR NOT CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL "12.4" OR CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL "12.5")
++    message(FATAL_ERROR "AMX workaround is intended for x86 CUDA 12.4")
++  endif()
++  target_compile_definitions(nemochonk_core PRIVATE
++    $<$<COMPILE_LANGUAGE:CUDA>:_AMXTILEINTRIN_H_INCLUDED>)
++endif()
++
+ target_compile_options(nemochonk_core PRIVATE
+   $<$<COMPILE_LANGUAGE:CUDA>:-O3 --use_fast_math --expt-relaxed-constexpr ${_nc_cuda_extra_flags}>
+   $<$<AND:$<COMPILE_LANGUAGE:CUDA>,$<BOOL:${NEMOCHONK_PTXAS_VERBOSE}>>:--ptxas-options=-v>
