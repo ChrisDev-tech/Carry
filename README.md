@@ -14,6 +14,31 @@ model to run on the GPU and sets the context window and output budget.
 If no suitable GPU is available, Auto mode falls back to the CPU. You can
 take the same model with you as long as it fits in the new machine's memory.
 
+## Start a task with one model and finish it with another
+
+1. In your project folder, turn on project memory with `/project on` before
+   starting the task. It's off by default.
+2. When you're ready to switch, use `/project note TEXT` to record what's done
+   and what the next model should do.
+3. Open `/model`, choose another GGUF and press **Enter**. In the same project
+   folder, run `/resume`, review the summary and confirm to include it with
+   your next request.
+
+Switching clears the chat history. Carry shares your note and the latest
+task and job status only with that next request.
+
+## Switch engines from the same menu
+
+Open `/model` and press **E**. Choose an engine without changing the model,
+then press **Enter** to save. Press **A** in the engine menu for **Auto**.
+
+| Key in the engine menu | Engine | Tested model |
+| --- | --- | --- |
+| **L** | **llama.cpp** (included in the AppImage) | **Nemotron** |
+| **S** | [**Strata**](PACKAGING.md#optional-strata-package-separate-from-carry) (installed separately) | **Qwen** |
+
+Compatibility depends on the specific GGUF, engine version and available hardware.
+
 ## Local AI for offline and air-gapped use
 
 Copy `Carry.AppImage` to a USB drive and put a compatible `.gguf` file in a
@@ -59,9 +84,9 @@ R restores previous manual fitting choices for the current route.
 CPU Threads always starts on Auto. In H Settings, press N to enter a
 session-only count within the CPU budget. Press A inside the field for Auto.
 The thread choice is excluded from saved profiles and the R shortcut.
-Open the **E Engine** list to select Auto, llama.cpp,
-qualified Carry Native, Strata or an imported adapter independently of the
-model. Press Enter to save; L switches to/from an unmanaged local API.
+The **E Engine** menu also offers qualified Carry Native builds and imported
+adapters. On the main settings screen, **L** toggles an unmanaged local API.
+
 One `TempFiles Carry` directory beside the AppImage stores local settings, logs,
 derived caches and recently used GGUF paths. CPU settings live in its `cpu/`
 subdirectory. Running the standalone executable uses a sibling directory beside
@@ -113,8 +138,9 @@ a build passed. Existing permissions apply to all commands.
 `/doctor` displays local resource limits, runtime availability, settings and
 the most recent tool error in this session. It makes no API or GPU probe.
 On normal startup Carry removes recognized inactive launcher records and
-NemoChonk tokenizer scratch directories at least seven days old. Active
-processes, prepared Strata caches, models and preferences remain untouched.
+temporary tokenizer directories from the optional Strata launcher once
+they are at least seven days old. Active processes, prepared Strata caches,
+models and preferences remain untouched.
 
 Use `/decision on` or `/decision off` for material choices. The retired
 `/yolo` command leaves preferences unchanged. Old `yolo=1` settings still
@@ -177,13 +203,14 @@ their own budget. Use Steer or Ctrl-C to redirect or stop a task.
   can use a virtual address limit. Strata, disk-backed loading and CPU refit
   require the scope. An external Local API owns its own resources.
 - The [Strata adapter](src/strata_adapter.hpp) selects the installed planner
-  and launcher, checks the negotiated context and controls automatic NemoChonk
-  cache expansion. An automatic Qwen context may shrink within the supported
-  range. Manual settings and NemoChonk require the exact plan. At less than
+  and launcher and checks the negotiated context. With AutoFit, Qwen's context
+  can shrink within the supported range. The optional
+  [NemoChonk profile](NEMOCHONK-AUTOFIT.md) supports automatic cache expansion
+  but requires the exact planned context, as do manual settings. At less than
   2,048 MiB of CUDA memory only Auto may switch away from Strata.
   [Engine routing](src/engine_route.hpp) handles recovery.
-- **Engine catalog:** built-in routes preserve separate Qwen and NemoChonk
-  profiles. Imported third-party packages implement the documented
+- **Engine catalog:** Carry keeps the two Strata profiles separate.
+  Imported third-party packages implement the documented
   [version-one fitter/server adapter](ENGINE-ADAPTER.md). They are added
   without execution, checked before selection, and never selected by Auto.
   Explicit routes report failure; Auto can fall back to its built-in route.

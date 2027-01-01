@@ -15,6 +15,34 @@ van het model op de GPU draait en stelt het de contextlengte en antwoordlimiet i
 Zonder geschikte GPU schakelt de automatische modus over op de CPU.
 Je kunt hetzelfde model meenemen zolang het in het geheugen van de nieuwe pc past.
 
+## Begin een taak met het ene model en maak die af met het andere
+
+1. Zet in je projectmap het projectgeheugen aan met `/project on` voordat
+   je aan de taak begint. Het staat standaard uit.
+2. Leg vóór de wissel met `/project note TEKST` vast wat al klaar is en
+   wat het volgende model nog moet doen.
+3. Open `/model`, kies een ander GGUF-model en druk op **Enter**. Voer in
+   dezelfde projectmap `/resume` uit. Bekijk de samenvatting en bevestig
+   dat je die met je volgende opdracht wilt meesturen.
+
+Bij de wissel wist Carry de chatgeschiedenis. Je notitie en de laatste
+status van de taak en eventuele achtergrondopdracht gaan alleen met die
+eerstvolgende opdracht mee.
+
+## Wissel van engine in hetzelfde menu
+
+Open `/model` en druk op **E**. Kies een andere engine zonder van model te
+wisselen en druk op **Enter** om op te slaan. Met **A** in het enginemenu
+laat je Carry automatisch kiezen.
+
+| Toets in het enginemenu | Engine | Getest model |
+| --- | --- | --- |
+| **L** | **llama.cpp** (in de AppImage) | **Nemotron** |
+| **S** | [**Strata**](PACKAGING.md#optional-strata-package-separate-from-carry) (apart te installeren) | **Qwen** |
+
+Welke modellen werken, hangt af van het GGUF-bestand, de versie van de engine
+en de beschikbare hardware.
+
 ## Lokale AI voor offline gebruik en air-gapped labs
 
 Zet `Carry.AppImage` op een USB-stick en maak ernaast een map `models` aan.
@@ -36,12 +64,8 @@ modellen, runtimebibliotheken of persoonlijke instellingen.
 
 **Met de AppImage** maak je het bestand eerst uitvoerbaar met
 `chmod +x ./Carry.AppImage`. Start `./Carry.AppImage --config` voor automatische hardwarekeuze of
-`./Carry.AppImage --cpu-only --config` voor de CPU-modus. Voor lokale inferentie kies je een
-los GGUF-model. De optionele Strata-runtime wordt apart geïnstalleerd.
-
-Kies de GGUF met P/F en de engine onafhankelijk via E. De automatische
-hardwareplanning is aangepast aan de beschikbare hardware; gebruik de gemeten
-benchmarkresultaten voor een daadwerkelijke vergelijking.
+`./Carry.AppImage --cpu-only --config` voor de CPU-modus. Kies met **P** of **F**
+je eigen GGUF-bestand. De optionele Strata-runtime wordt apart geïnstalleerd.
 
 Open `/model` en druk op **H** voor de instellingen. Met **X Verify changes**
 schakel je achteraf controleren in of uit. De standaard is uit. Druk op Enter
