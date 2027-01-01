@@ -35,5 +35,8 @@ with tempfile.TemporaryDirectory() as d:
  assert contract in received[-2]['messages'][0]['content'] and contract not in received[-1]['messages'][0]['content']
  actions.extend([('search_text',{'term':'safe'}),('inspect_file',{'path':'new.txt'}),('apply_patch',{'path':'new.txt','old':'safe','new':'updated'})]);run('/work edit new.txt');assert (p/'new.txt').read_text()=='updated'
  actions.append(('decision',{'summary':'A choice','options':['A','B'],'recommendation':'A','consequences':'different design'}));run('test');assert 'Decision Mode is OFF' in received[-1]['messages'][-1]['content']
- actions.append(('shell',{'command':'touch unintended.txt'}));run('test\nn');assert not (p/'unintended.txt').exists()
- print('PASS: read-only injection writes/shell denied; explicit work writes; Decision OFF does not grant shell; 20k budget; structured origin.')
+ actions.append(('shell',{'command':'touch shell-ran.txt'}));result=run('test')
+ observation=json.loads(received[-1]['messages'][-1]['content'])
+ assert observation['status']=='returned' and observation['exit_code']==0
+ assert 'Proceed [y/N]:' not in result.stdout and (p/'shell-ran.txt').is_file()
+ print('PASS: read-only injection writes/shell denied, explicit work writes, Decision OFF shell execution, 20k budget, structured origin.')

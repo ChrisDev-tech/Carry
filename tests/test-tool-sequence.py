@@ -168,6 +168,38 @@ with tempfile.TemporaryDirectory() as tmp:
             assert json.loads(requests[1]["messages"][-1]["content"])["verification"]=="saved bytes"
             assert "Verification ON" in requests[0]["messages"][0]["content"]
             assert (root/"report.txt").read_text()=="two useful observation"
+            # Edit one bounded fragment in a full-size source file. Do not echo the file.
+            source=root/"large.cpp"
+            head="PRIVATE_CONTEXT".ljust(1024*1024-12000,".")
+            old="x"*12000
+            new="é"*6000
+            source.write_text(head+old)
+            source.chmod(0o750)
+            def edit_result(name="apply_patch",**args):
+                """Run one proposal and check that surrounding file contents stay local."""
+                payload=json.dumps(dict(path=source.name,**args),ensure_ascii=False)
+                result=run("/work revise",[[event([call(name,payload)])],[event(content="OK")]])
+                assert len(requests)==2 and "PRIVATE_CONTEXT" not in result.stdout+result.stderr+str(requests)
+                return json.loads(requests[1]["messages"][-1]["content"])
+            saved=edit_result(old=old,new=new)
+            assert saved.get("verification")=="saved bytes",saved
+            assert source.read_text()==head+new and source.stat().st_mode&0o777==0o750
+            for match,replacement,reason in [
+                    (new,new+"!","12000"),("."+new,"y","12000"),("","y","Empty patch"),
+                    ("..","y","unique"),("missing","y","unique"),("PRIVATE","PRIVATE!","1 MiB")]:
+                error=edit_result(old=match,new=replacement)
+                assert error["status"]=="error" and reason in error["data"],error
+            assert edit_result("read_text")["status"]=="error"
+            assert edit_result("write_text",content="short")["status"]=="error"
+            assert source.read_text()==head+new
+            assert edit_result(old=new,new="")["verification"]=="saved bytes"
+            assert source.read_text()==head
+            source.write_text("!"*(1024*1024)+"?")
+            assert edit_result(old="?",new="")["status"]=="error"
+            assert source.stat().st_size==1024*1024+1
+            source.unlink()
+            assert edit_result("write_text",content="a"*12001)["status"]=="error"
+            assert not source.exists()
             # Invalid/truncated/trailing argument payloads, and reasoning-only output, recover once.
             for bad in ([event([call("write_text",'{"path":"never.txt","content":"bad"} junk')],finish="tool_calls")],
                         [event([call("write_text",'{"path":"never.txt","content":"bad"}')],finish="length")],

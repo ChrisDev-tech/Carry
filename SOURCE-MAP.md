@@ -154,23 +154,23 @@ src/agent.hpp
   ├─ Agent::TextSearch::scan (L158; contract L157)
   ├─ Agent::TextSearch::walk (L177; contract L176)
   ├─ Agent::TextSearch::result (L208; contract L207)
-  ├─ Agent::routineInspection (L221; contract L219)
-  ├─ Agent::routineBuild (L226; contract L224)
-  ├─ Agent::directSudo (L228; contract L227)
-  ├─ Agent::Tool::allowed (L236; contract L235)
-  ├─ Agent::tools (L247; contract L246)
-  ├─ Agent::visibleForTask (L291; contract L290)
-  ├─ Agent::writesEnabled (L297; contract L296)
-  ├─ Agent::accessLabel (L299; contract L298)
-  ├─ Agent::focusFor (L311; contract L310)
-  ├─ Agent::advertised (L333; contract L332)
-  ├─ Agent::findProgram (L345; contract L344)
-  ├─ Agent::choose (L379; contract L378)
-  ├─ Agent::statusName (L393; contract L392)
-  ├─ Agent::logTool (L406; contract L405)
-  ├─ Agent::trackJob (L422; contract L421)
-  ├─ Agent::textList (L438; contract L437)
-  └─ Agent::run (L460; contract L452)
+  ├─ Agent::routineInspection (L222; contract L219)
+  ├─ Agent::routineBuild (L256; contract L254)
+  ├─ Agent::directSudo (L258; contract L257)
+  ├─ Agent::Tool::allowed (L266; contract L265)
+  ├─ Agent::tools (L277; contract L276)
+  ├─ Agent::visibleForTask (L321; contract L320)
+  ├─ Agent::writesEnabled (L327; contract L326)
+  ├─ Agent::accessLabel (L329; contract L328)
+  ├─ Agent::focusFor (L341; contract L340)
+  ├─ Agent::advertised (L363; contract L362)
+  ├─ Agent::findProgram (L375; contract L374)
+  ├─ Agent::choose (L409; contract L408)
+  ├─ Agent::statusName (L423; contract L422)
+  ├─ Agent::logTool (L436; contract L435)
+  ├─ Agent::trackJob (L452; contract L451)
+  ├─ Agent::textList (L468; contract L467)
+  └─ Agent::run (L491; contract L482)
 src/cache.hpp
   └─ cacheMenu (L10; contract L8)
 src/compact.hpp
@@ -560,34 +560,34 @@ tools/source-map.py
 
 Select a tool for its schema. Line links show name checks in `Agent::run`, including permission checks.
 
-- [`apply_patch`](<src/agent.hpp#L265>) — [L711](<src/agent.hpp#L711>)
-- [`decision`](<src/agent.hpp#L272>) — [L486](<src/agent.hpp#L486>) · [L579](<src/agent.hpp#L579>)
-- [`download_file`](<src/agent.hpp#L271>) — [L488](<src/agent.hpp#L488>) · [L660](<src/agent.hpp#L660>)
-- [`fetch_url`](<src/agent.hpp#L270>) — [L622](<src/agent.hpp#L622>)
-- [`find_files`](<src/agent.hpp#L266>) — [L635](<src/agent.hpp#L635>)
-- [`find_program`](<src/agent.hpp#L274>) — [L617](<src/agent.hpp#L617>)
-- [`inspect_file`](<src/agent.hpp#L264>) — [L704](<src/agent.hpp#L704>)
-- [`job_cancel`](<src/agent.hpp#L255>) — [L512](<src/agent.hpp#L512>) · [L532](<src/agent.hpp#L532>)
-- [`job_start`](<src/agent.hpp#L253>) — [L519](<src/agent.hpp#L519>)
-- [`job_status`](<src/agent.hpp#L254>) — [L512](<src/agent.hpp#L512>) · [L514](<src/agent.hpp#L514>)
-- [`list_functions`](<src/agent.hpp#L276>) — [L641](<src/agent.hpp#L641>)
-- [`plan_status`](<src/agent.hpp#L251>) — [L502](<src/agent.hpp#L502>)
-- [`plan_step`](<src/agent.hpp#L252>) — [L503](<src/agent.hpp#L503>)
-- [`plan_task`](<src/agent.hpp#L250>) — [L491](<src/agent.hpp#L491>)
-- [`read_function`](<src/agent.hpp#L277>) — [L641](<src/agent.hpp#L641>)
-- [`read_lines`](<src/agent.hpp#L275>) — [L641](<src/agent.hpp#L641>)
-- [`read_text`](<src/agent.hpp#L267>) — [L703](<src/agent.hpp#L703>)
-- [`search_text`](<src/agent.hpp#L263>) — [L627](<src/agent.hpp#L627>)
-- [`shell`](<src/agent.hpp#L268>) — [L597](<src/agent.hpp#L597>)
-- [`tty`](<src/agent.hpp#L269>) — [L597](<src/agent.hpp#L597>) · [L601](<src/agent.hpp#L601>)
-- [`window_action`](<src/agent.hpp#L261>) — [L552](<src/agent.hpp#L552>) · [L569](<src/agent.hpp#L569>)
-- [`window_capture`](<src/agent.hpp#L259>) — [L552](<src/agent.hpp#L552>) · [L556](<src/agent.hpp#L556>)
-- [`window_close`](<src/agent.hpp#L262>) — [L552](<src/agent.hpp#L552>)
-- [`window_list`](<src/agent.hpp#L257>) — [L535](<src/agent.hpp#L535>)
-- [`window_send`](<src/agent.hpp#L260>) — [L552](<src/agent.hpp#L552>) · [L561](<src/agent.hpp#L561>)
-- [`window_start`](<src/agent.hpp#L256>) — [L537](<src/agent.hpp#L537>)
-- [`window_status`](<src/agent.hpp#L258>) — [L536](<src/agent.hpp#L536>)
-- [`write_text`](<src/agent.hpp#L273>) — [L705](<src/agent.hpp#L705>)
+- [`apply_patch`](<src/agent.hpp#L295>) — [L736](<src/agent.hpp#L736>)
+- [`decision`](<src/agent.hpp#L302>) — [L517](<src/agent.hpp#L517>) · [L610](<src/agent.hpp#L610>)
+- [`download_file`](<src/agent.hpp#L301>) — [L519](<src/agent.hpp#L519>) · [L691](<src/agent.hpp#L691>)
+- [`fetch_url`](<src/agent.hpp#L300>) — [L653](<src/agent.hpp#L653>)
+- [`find_files`](<src/agent.hpp#L296>) — [L666](<src/agent.hpp#L666>)
+- [`find_program`](<src/agent.hpp#L304>) — [L648](<src/agent.hpp#L648>)
+- [`inspect_file`](<src/agent.hpp#L294>) — [L735](<src/agent.hpp#L735>)
+- [`job_cancel`](<src/agent.hpp#L285>) — [L543](<src/agent.hpp#L543>) · [L563](<src/agent.hpp#L563>)
+- [`job_start`](<src/agent.hpp#L283>) — [L550](<src/agent.hpp#L550>)
+- [`job_status`](<src/agent.hpp#L284>) — [L543](<src/agent.hpp#L543>) · [L545](<src/agent.hpp#L545>)
+- [`list_functions`](<src/agent.hpp#L306>) — [L672](<src/agent.hpp#L672>)
+- [`plan_status`](<src/agent.hpp#L281>) — [L533](<src/agent.hpp#L533>)
+- [`plan_step`](<src/agent.hpp#L282>) — [L534](<src/agent.hpp#L534>)
+- [`plan_task`](<src/agent.hpp#L280>) — [L522](<src/agent.hpp#L522>)
+- [`read_function`](<src/agent.hpp#L307>) — [L672](<src/agent.hpp#L672>)
+- [`read_lines`](<src/agent.hpp#L305>) — [L672](<src/agent.hpp#L672>)
+- [`read_text`](<src/agent.hpp#L297>) — [L734](<src/agent.hpp#L734>)
+- [`search_text`](<src/agent.hpp#L293>) — [L658](<src/agent.hpp#L658>)
+- [`shell`](<src/agent.hpp#L298>) — [L628](<src/agent.hpp#L628>)
+- [`tty`](<src/agent.hpp#L299>) — [L628](<src/agent.hpp#L628>) · [L632](<src/agent.hpp#L632>)
+- [`window_action`](<src/agent.hpp#L291>) — [L583](<src/agent.hpp#L583>) · [L600](<src/agent.hpp#L600>)
+- [`window_capture`](<src/agent.hpp#L289>) — [L583](<src/agent.hpp#L583>) · [L587](<src/agent.hpp#L587>)
+- [`window_close`](<src/agent.hpp#L292>) — [L583](<src/agent.hpp#L583>)
+- [`window_list`](<src/agent.hpp#L287>) — [L566](<src/agent.hpp#L566>)
+- [`window_send`](<src/agent.hpp#L290>) — [L583](<src/agent.hpp#L583>) · [L592](<src/agent.hpp#L592>)
+- [`window_start`](<src/agent.hpp#L286>) — [L568](<src/agent.hpp#L568>)
+- [`window_status`](<src/agent.hpp#L288>) — [L567](<src/agent.hpp#L567>)
+- [`write_text`](<src/agent.hpp#L303>) — [L737](<src/agent.hpp#L737>)
 
 ## Contract quick reference
 
@@ -796,28 +796,28 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 - [`Agent::~Agent`](<src/agent.hpp#L89>) ([contract L88](<src/agent.hpp#L88>)) — Close the project root descriptor; JobManager separately owns child lifecycle.
 - [`Agent::start`](<src/agent.hpp#L92>) ([contract L90](<src/agent.hpp#L90>)) — Select the project, refresh its optional memory and reset sessions only on success. Throws on an inaccessible directory.
 - [`Agent::valid`](<src/agent.hpp#L106>) ([contract L104](<src/agent.hpp#L104>)) — Accept one visible relative path component only. Reject hidden names, slash, control bytes and oversized components; traversal must remain descriptor-relative.
-- [`Agent::readText`](<src/agent.hpp#L111>) ([contract L109](<src/agent.hpp#L109>)) — Read one regular, non-symlink, single-link file relative to an open directory fd. Max 12,000 bytes for whole reads and edits. Searches and source views pass…
+- [`Agent::readText`](<src/agent.hpp#L111>) ([contract L109](<src/agent.hpp#L109>)) — Read one regular, non-symlink, single-link file relative to an open directory fd. Max 12,000 bytes by default. Patches, searches and source views pass a…
 - [`Agent::search`](<src/agent.hpp#L132>) ([contract L130](<src/agent.hpp#L130>)) — Append literal filename matches under dir to result; decrement shared visit budget and cap recursion at depth 10. Do not follow symlink directories or…
 - [`Agent::TextSearch::scan`](<src/agent.hpp#L158>) ([contract L157](<src/agent.hpp#L157>)) — Scan a bounded text buffer. Keep the hit visible even on long lines.
 - [`Agent::TextSearch::walk`](<src/agent.hpp#L177>) ([contract L176](<src/agent.hpp#L176>)) — Traverse visible project entries without following links. Charge even rejected binary reads.
 - [`Agent::TextSearch::result`](<src/agent.hpp#L208>) ([contract L207](<src/agent.hpp#L207>)) — Distinguish a complete miss from a partial search within the response budget.
-- [`Agent::routineInspection`](<src/agent.hpp#L221>) ([contract L219](<src/agent.hpp#L219>)) — Permit exactly the listed read-only shell strings without extra approval. Never broaden to substring/prefix matching or shell composition.
-- [`Agent::routineBuild`](<src/agent.hpp#L226>) ([contract L224](<src/agent.hpp#L224>)) — Recognize exact routine build/test commands. Only an explicit build scope may rely on this allowlist; make/build scripts can themselves execute code.
-- [`Agent::directSudo`](<src/agent.hpp#L228>) ([contract L227](<src/agent.hpp#L227>)) — Identify a direct sudo invocation for TTY routing, not a general shell parser.
-- [`Agent::Tool::allowed`](<src/agent.hpp#L236>) ([contract L235](<src/agent.hpp#L235>)) — Apply one shared access policy for both advertising and dispatch, denying unknown groups.
-- [`Agent::tools`](<src/agent.hpp#L247>) ([contract L246](<src/agent.hpp#L246>)) — Advertise only public schemas, including the two-outcome decision contract.
-- [`Agent::visibleForTask`](<src/agent.hpp#L291>) ([contract L290](<src/agent.hpp#L290>)) — Reject unregistered names and actions outside the terminal user's task scope.
-- [`Agent::writesEnabled`](<src/agent.hpp#L297>) ([contract L296](<src/agent.hpp#L296>)) — Identify the two explicit scopes allowing project edits without an extra confirmation.
-- [`Agent::accessLabel`](<src/agent.hpp#L299>) ([contract L298](<src/agent.hpp#L298>)) — Summarize the same scope controls used for model tool dispatch.
-- [`Agent::focusFor`](<src/agent.hpp#L311>) ([contract L310](<src/agent.hpp#L310>)) — Reduce schemas only on clear single-purpose questions. This never grants permissions.
-- [`Agent::advertised`](<src/agent.hpp#L333>) ([contract L332](<src/agent.hpp#L332>)) — Filter the advertised schemas, retaining local program discovery outside file-only mode.
-- [`Agent::findProgram`](<src/agent.hpp#L345>) ([contract L344](<src/agent.hpp#L344>)) — Search absolute PATH directories for executable regular files without invoking programs.
-- [`Agent::choose`](<src/agent.hpp#L379>) ([contract L378](<src/agent.hpp#L378>)) — Label action approval separately and accept only explicit affirmative terminal input.
-- [`Agent::statusName`](<src/agent.hpp#L393>) ([contract L392](<src/agent.hpp#L392>)) — Describe a status assigned by Carry, independent of tool output.
-- [`Agent::logTool`](<src/agent.hpp#L406>) ([contract L405](<src/agent.hpp#L405>)) — Record only registered action names, local approval decisions and structured results.
-- [`Agent::trackJob`](<src/agent.hpp#L422>) ([contract L421](<src/agent.hpp#L421>)) — Store job status in its originating project, even when reaped from another folder.
-- [`Agent::textList`](<src/agent.hpp#L438>) ([contract L437](<src/agent.hpp#L437>)) — Validate every model-supplied array item before displaying or using any of them.
-- [`Agent::run`](<src/agent.hpp#L460>) ([contract L452](<src/agent.hpp#L452>)) — Dispatch project-bound actions and return structured approval and result metadata. @param name Exact supported tool name. @param obj Strictly parsed model…
+- [`Agent::routineInspection`](<src/agent.hpp#L222>) ([contract L219](<src/agent.hpp#L219>)) — Permit risk-free read-only shell commands without extra approval: exact strings, or a known read-only program with plain arguments. Any shell composition,…
+- [`Agent::routineBuild`](<src/agent.hpp#L256>) ([contract L254](<src/agent.hpp#L254>)) — Recognize exact routine build/test commands. Only an explicit build scope may rely on this allowlist; make/build scripts can themselves execute code.
+- [`Agent::directSudo`](<src/agent.hpp#L258>) ([contract L257](<src/agent.hpp#L257>)) — Identify a direct sudo invocation for TTY routing, not a general shell parser.
+- [`Agent::Tool::allowed`](<src/agent.hpp#L266>) ([contract L265](<src/agent.hpp#L265>)) — Apply one shared access policy for both advertising and dispatch, denying unknown groups.
+- [`Agent::tools`](<src/agent.hpp#L277>) ([contract L276](<src/agent.hpp#L276>)) — Advertise only public schemas, including the two-outcome decision contract.
+- [`Agent::visibleForTask`](<src/agent.hpp#L321>) ([contract L320](<src/agent.hpp#L320>)) — Reject unregistered names and actions outside the terminal user's task scope.
+- [`Agent::writesEnabled`](<src/agent.hpp#L327>) ([contract L326](<src/agent.hpp#L326>)) — Identify the two explicit scopes allowing project edits without an extra confirmation.
+- [`Agent::accessLabel`](<src/agent.hpp#L329>) ([contract L328](<src/agent.hpp#L328>)) — Summarize the same scope controls used for model tool dispatch.
+- [`Agent::focusFor`](<src/agent.hpp#L341>) ([contract L340](<src/agent.hpp#L340>)) — Reduce schemas only on clear single-purpose questions. This never grants permissions.
+- [`Agent::advertised`](<src/agent.hpp#L363>) ([contract L362](<src/agent.hpp#L362>)) — Filter the advertised schemas, retaining local program discovery outside file-only mode.
+- [`Agent::findProgram`](<src/agent.hpp#L375>) ([contract L374](<src/agent.hpp#L374>)) — Search absolute PATH directories for executable regular files without invoking programs.
+- [`Agent::choose`](<src/agent.hpp#L409>) ([contract L408](<src/agent.hpp#L408>)) — Label action approval separately and accept only explicit affirmative terminal input.
+- [`Agent::statusName`](<src/agent.hpp#L423>) ([contract L422](<src/agent.hpp#L422>)) — Describe a status assigned by Carry, independent of tool output.
+- [`Agent::logTool`](<src/agent.hpp#L436>) ([contract L435](<src/agent.hpp#L435>)) — Record only registered action names, local approval decisions and structured results.
+- [`Agent::trackJob`](<src/agent.hpp#L452>) ([contract L451](<src/agent.hpp#L451>)) — Store job status in its originating project, even when reaped from another folder.
+- [`Agent::textList`](<src/agent.hpp#L468>) ([contract L467](<src/agent.hpp#L467>)) — Validate every model-supplied array item before displaying or using any of them.
+- [`Agent::run`](<src/agent.hpp#L491>) ([contract L482](<src/agent.hpp#L482>)) — Dispatch project-bound actions and return structured approval and result metadata. @param name Exact supported tool name. @param obj Strictly parsed model…
 
 ### [src/cache.hpp](<src/cache.hpp>)
 

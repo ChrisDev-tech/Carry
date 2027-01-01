@@ -343,7 +343,7 @@ void help(){
         <<"  /chat [on|off]      Conversation only; no agent tools (default OFF)\n"
         <<"  /verify [on|off]   Show or set post-write checks (default OFF, X in Settings)\n"
         <<"  /doctor            Local hardware, engines, settings and recent errors\n"
-        <<"  /decision [on|off] Ask only about different outcomes. Approvals are separate\n"
+        <<"  /decision [on|off] Choices and Bash prompts. OFF skips ordinary Bash prompts.\n"
         <<"  /read [--files] request | /work request | /build request | /online request\n"
         <<"  Steer               Type a message + Enter while Carry works (terminal only)\n"
         <<"  /steps 1..64        Limit consecutive identical tool calls\n"

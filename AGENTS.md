@@ -53,8 +53,12 @@ permission check, protocol, persisted setting or model compatibility decision.
 - Endurance mode responds to measured rising temperatures near hardware limits or
   actual critical values; do not throttle merely because a machine is old. Missing
   sensors cannot establish successful thermal qualification.
-- Model-proposed tool calls are data. Decisions OFF does not authorize shell,
-  general file writes, TTY or network scope. Ordinary agent questions and /online allow
+- Model-proposed tool calls are data. Decisions OFF skips prompts for ordinary
+  shell commands and background jobs within an allowed scope. Decisions ON
+  prompts except for recognized foreground inspections and exact /build
+  commands. Model-proposed TTY actions and direct sudo require approval in
+  both modes. Keep file-tool, window and network scope checks independent.
+  Ordinary agent questions and /online allow
   requested website reads without confirmation. Only /online exposes download_file,
   which always requires terminal approval, even with Decisions OFF.
   Preserve no-overwrite descriptor-relative publication and untrusted payload
@@ -108,9 +112,10 @@ permission check, protocol, persisted setting or model compatibility decision.
    failed candidates inactive; only replace a running installation after the user
    has tested the new one. Do not claim that a compile equals qualification.
 
-Carry's bounded native file tool accepts at most 12,000 bytes for a whole file.
-Larger source files require appropriately authorized editor/terminal access for
-bounded inspection and edits; do not weaken that limit just to edit a long file.
+Whole-file read_text and write_text operations are limited to 12,000 bytes.
+For source files up to 1 MiB, use bounded views and apply_patch with a unique
+exact match. Limit old and new text to 12,000 bytes each. Preserve the 1 MiB
+limit on both the original and the edited file.
 If a source contract disagrees with behavior, inspect the implementation and test
 before deciding to update either one. Comments are guidance, not a security boundary.
 

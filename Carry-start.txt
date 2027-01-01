@@ -26,6 +26,11 @@ A different step resets the counter. Only excess repeats are skipped.
 Use /steps 32 to lower this session's limit. Use Steer or Ctrl-C to redirect or stop.
 
 Use /read for read-only inspection, /work for project edits, /build for ordinary
-tests, and /online for intentional web tasks. Updates default to NO. /tty opens
-a human-operated terminal; no input or output returns to the AI. Decision
-Mode does not grant tool permissions.
+tests, and /online for intentional web tasks. Updates default to NO.
+
+Check /status before starting. With /decision off, ordinary Bash commands
+and background jobs run without confirmation wherever the task allows them.
+They run with your account's permissions. With /decision on, Carry asks
+first except for recognized inspections and specific /build commands.
+Model-proposed TTY actions and direct sudo commands still require approval.
+Use /tty for a human-operated terminal. Its input and output stay private.

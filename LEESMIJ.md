@@ -71,6 +71,27 @@ Open `/model` en druk op **H** voor de instellingen. Met **X Verify changes**
 schakel je achteraf controleren in of uit. De standaard is uit. Druk op Enter
 om dit te bewaren. Met `/verify` zie je de huidige stand.
 
+## Beslissingen en toestemming voor Bash
+
+**Controleer na een update je instellingen met `/status`.** Carry behoudt
+je eerdere keuze. Je kunt die wijzigen met **Y** in de instellingen.
+
+- **`/decision on`** staat standaard aan bij een nieuwe installatie. Carry
+  vraagt om een keuze bij verschillende uitkomsten en om toestemming voor
+  de meeste Bash-opdrachten en achtergrondtaken. Herkende inspectieopdrachten
+  en bepaalde bouw- en testopdrachten binnen `/build` kunnen direct starten.
+- **`/decision off`** laat het model zelf kiezen. Waar de taak Bash toestaat,
+  starten gewone opdrachten en achtergrondtaken zonder bevestiging.
+  Ze kunnen met jouw gebruikersrechten bestanden wijzigen of verwijderen,
+  ook buiten de projectmap.
+
+Voor interactieve terminalacties en directe `sudo`-opdrachten van het model
+blijft toestemming nodig. Gebruik `/read` voor inspectie zonder Bash of
+achtergrondtaken. De lijst met inspectieopdrachten biedt geen garantie
+dat een programma alleen leest.
+
+## Hulpmiddelen
+
 - `/doctor` toont de lokale configuratie en de laatste toolfout van deze sessie.
 - `/read which git` zoekt een programma op Parrot zonder het te starten.
 - `/read --files toon regels 100 tot 130 uit src/main.cpp` leest een gedeelte

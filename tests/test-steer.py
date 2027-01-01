@@ -52,7 +52,8 @@ with tempfile.TemporaryDirectory() as d,http.server.ThreadingHTTPServer(('127.0.
         release.set();child.expect_exact('DONE-2');prompt()
         assert 'Read only please' in requests[1]['messages'][-1]['content']
         assert not (root/'stale').exists()
-        send('/work second');child.expect_exact('Proceed [y/N]: ');send('y')
+        send('/work second')
+        assert child.expect_exact(['[Carry] shell in ','Proceed [y/N]: '])==0,'unexpected shell approval with decisions off'
         for _ in range(100):
             if (root/'marker').exists():break
             time.sleep(.02)

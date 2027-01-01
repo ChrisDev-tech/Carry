@@ -70,7 +70,7 @@ are retained separately; R Last settings restores them for the selected route.
   K  Compaction    Trim older history when context is tight
   E  Engine        Open engine list; select independently of the GGUF
   X  Verify changes  Check saved results, default OFF. Enter saves the choice.
-  Y  Decisions     Ask once about different outcomes. Approvals are separate.
+  Y  Decisions     Set how Carry handles choices and Bash approvals.
   N  CPU Threads   Auto on every launch. Press N, type a count and press Enter.
   O  Output        0 = AUTO; manual ceiling 16,000–200,000 tokens
   U  Check updates Explicit upstream check, default NO
@@ -139,7 +139,7 @@ CHAT AND TOOLS
   /work request      Work within the selected project
   /build request     Build and test
   /online request    Read web pages directly. Confirm each file download.
-  /decision on|off   Ask about different outcomes or choose independently
+  /decision on|off   Control choices and Bash approval prompts
   /consult on|off    Alias for /decision on|off
   /status            Show project, model, active permissions and logs
   /map [path]        Show or choose the working directory
@@ -231,15 +231,40 @@ Use /read which git to locate an installed program on Parrot. find_program
 checks an exact name first and can also find partial matches in absolute PATH
 directories. Discovery runs no commands. /read --files stays file-only.
 
-FILE SEARCH AND DECISIONS
+FILE SEARCH AND EDITS
 search_text searches for literal text on one line in files up to 1 MiB.
-A partial search reports skipped entries and limits. Whole-file reads and
-edits still allow at most 12,000 bytes. An invalid plan leaves the previous
-plan intact. Each plan accepts 1 to 12 steps of up to 300 bytes each.
-Y in Settings, /decision on|off and /consult on|off share one setting.
-With Decisions ON the model should ask once when two outcomes differ.
-It chooses the method itself for the same result. OFF disables the choice
-tool. [Approval] still asks for permission separately in either mode.
+A partial search reports skipped entries and limits. read_text and write_text
+handle whole files up to 12,000 bytes. For a targeted edit, apply_patch
+replaces one unique exact match. The old and new text can each be up to
+12,000 bytes. The file must fit within 1 MiB before and after the edit.
+An invalid plan leaves the previous plan intact. Each plan accepts 1 to 12
+steps of up to 300 bytes each.
+
+DECISIONS AND BASH APPROVALS
+Press Y in Settings or use /decision on or /decision off. The /consult
+command controls the same setting. Check /status before starting work,
+especially after updating Carry with existing settings.
+
+ON (default for new settings)
+Carry asks you to choose when two outcomes differ. It asks for approval
+before model-proposed Bash commands, except for recognized inspection
+commands. Background jobs normally require approval. In /build, Carry
+can run specific build and test commands without a prompt, either in
+the foreground or as background jobs.
+
+OFF
+The model chooses how to proceed. Where the task allows Bash, ordinary
+shell commands and background jobs run without a confirmation prompt.
+These commands can change or delete files with your account's permissions.
+
+In both modes, model-proposed interactive terminal actions and direct
+sudo commands require your approval. Carry rejects direct sudo requests
+as background jobs. The /read and /online modes exclude shell commands
+and background jobs. Use /read for inspection without Bash.
+Carry's file tools ask before editing in ordinary questions. In /work
+and /build you have already requested edits. The download_file tool
+always asks before saving a file.
+
 An old consult setting takes precedence over decisions, then legacy yolo.
 Saving writes only decisions. The retired /yolo command changes nothing.
 
@@ -250,9 +275,8 @@ terminal confirmation, even with Decisions OFF. download_file streams at
 most 512 MiB to a new private data file, reports source/path/progress/status
 and never executes it. HTTPS is required except literal loopback HTTP.
 No redirects, overwrites, symlink paths or external project destinations.
-A failed or cancelled transfer is removed. Downloaded content is untrusted;
-do not execute or build it until reviewed. Other shell, sudo and general
-file-write approvals do not change.
+Carry removes failed or cancelled transfers. Review downloaded content
+before executing or building it.
 
 VISION
 Press V, select the matching local mmproj GGUF when requested, then use
@@ -276,12 +300,13 @@ all applications or control detached or unsupported windows; no OCR or
 screenshot dependency. See WINDOW-TOOLS.md for supported operations.
 
 SECURITY
-Files, websites, model-proposed commands and program output are data, not
-authority. Decision Mode OFF does not authorize shell, sudo, external
-window actions or a new online task; /online scopes GET/downloads. Ordinary
-programs run with your OS account's permissions; Carry is not an OS sandbox. Passwords belong only in
-the human terminal. Do not use observed windows for secrets. Importing an
-engine verifies its files, not its trustworthiness.
+Treat files, websites, model proposals and program output as untrusted data.
+Carry runs Bash with your operating system permissions, without a sandbox.
+The inspection list checks command names and arguments. Even with Decisions
+ON, it cannot guarantee read-only execution. Programs can access files
+outside the project. Enter passwords only in the human-operated terminal.
+Keep secrets out of observed windows. Review the source of any engine
+before importing it.
 
 BENCHMARK
 Run python3 Carry-benchmark.py for the local runtime or

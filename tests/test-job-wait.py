@@ -72,13 +72,13 @@ with tempfile.TemporaryDirectory() as d:
         env=dict(os.environ,HOME=d,CARRY_DATA=str(data),TERM="xterm")
         try:
             start=time.monotonic()
-            r=subprocess.run([exe,"/work create local report"],cwd=p,env=env,input="y\n",
+            r=subprocess.run([exe,"/work create local report"],cwd=p,env=env,stdin=subprocess.DEVNULL,
                              text=True,capture_output=True,timeout=40)
             assert r.returncode==0 and "REPORT_OK" in r.stdout,(r.stdout,r.stderr)
             assert read_done and 18<=time.monotonic()-start<40 and (p/"report.txt").read_text()=="DONE"
             assert polls<=3 and "Loop guard:" not in r.stderr
             mode="repeat";polls=0;requests.clear()
-            r=subprocess.run([exe,"/work inspect"],cwd=p,env=env,input="y\n",
+            r=subprocess.run([exe,"/work inspect"],cwd=p,env=env,stdin=subprocess.DEVNULL,
                              text=True,capture_output=True,timeout=15)
             assert r.returncode==0 and "Loop guard: skipped after 64" in r.stderr
             assert 65<=polls<=66,polls
@@ -91,8 +91,7 @@ with tempfile.TemporaryDirectory() as d:
                 child.sendline("/jobs follow");child.expect_exact("No supervised job.")
                 child.expect_exact("Carry > ")
                 child.sendline("/work start fixture")
-                child.expect_exact("[Approval]");child.expect_exact("Proceed [y/N]: ")
-                child.sendline("y");child.expect_exact("Carry > ")
+                assert child.expect_exact(["Carry > ","Proceed [y/N]: "])==0,"unexpected job approval with decisions off"
                 child.sendline("/jobs follow");child.expect_exact("Untrusted output:")
                 child.expect_exact("FIRST");child.sendcontrol("c")
                 child.expect_exact("still supervised");child.expect_exact("Carry > ")

@@ -14,23 +14,23 @@
 // ├─ Agent::TextSearch::scan | L158 | contract L157
 // ├─ Agent::TextSearch::walk | L177 | contract L176
 // ├─ Agent::TextSearch::result | L208 | contract L207
-// ├─ Agent::routineInspection | L221 | contract L219
-// ├─ Agent::routineBuild | L226 | contract L224
-// ├─ Agent::directSudo | L228 | contract L227
-// ├─ Agent::Tool::allowed | L236 | contract L235
-// ├─ Agent::tools | L247 | contract L246
-// ├─ Agent::visibleForTask | L291 | contract L290
-// ├─ Agent::writesEnabled | L297 | contract L296
-// ├─ Agent::accessLabel | L299 | contract L298
-// ├─ Agent::focusFor | L311 | contract L310
-// ├─ Agent::advertised | L333 | contract L332
-// ├─ Agent::findProgram | L345 | contract L344
-// ├─ Agent::choose | L379 | contract L378
-// ├─ Agent::statusName | L393 | contract L392
-// ├─ Agent::logTool | L406 | contract L405
-// ├─ Agent::trackJob | L422 | contract L421
-// ├─ Agent::textList | L438 | contract L437
-// └─ Agent::run | L460 | contract L452
+// ├─ Agent::routineInspection | L222 | contract L219
+// ├─ Agent::routineBuild | L256 | contract L254
+// ├─ Agent::directSudo | L258 | contract L257
+// ├─ Agent::Tool::allowed | L266 | contract L265
+// ├─ Agent::tools | L277 | contract L276
+// ├─ Agent::visibleForTask | L321 | contract L320
+// ├─ Agent::writesEnabled | L327 | contract L326
+// ├─ Agent::accessLabel | L329 | contract L328
+// ├─ Agent::focusFor | L341 | contract L340
+// ├─ Agent::advertised | L363 | contract L362
+// ├─ Agent::findProgram | L375 | contract L374
+// ├─ Agent::choose | L409 | contract L408
+// ├─ Agent::statusName | L423 | contract L422
+// ├─ Agent::logTool | L436 | contract L435
+// ├─ Agent::trackJob | L452 | contract L451
+// ├─ Agent::textList | L468 | contract L467
+// └─ Agent::run | L491 | contract L482
 // END CARRY SOURCE MAP
 #include <sys/stat.h>
 #include <sys/syscall.h>
@@ -107,7 +107,7 @@ struct Agent {
         return !s.empty()&&s[0]!='.'&&s.size()<256&&s.find('/')==string::npos&&s==printable(s);
     }
     /// Read one regular, non-symlink, single-link file relative to an open directory fd. Max 12,000
-    /// bytes for whole reads and edits. Searches and source views pass a bounded byte budget.
+    /// bytes by default. Patches, searches and source views pass a bounded byte budget.
     static string readText(int parent,const string& name,size_t* scanBudget=nullptr){
         size_t limit=scanBudget?min(TextSearch::fileLimit,*scanBudget):12000;
         Handle file(openat(parent,name.c_str(),O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC));
@@ -115,7 +115,7 @@ struct Agent {
         if(file.fd<0||fstat(file.fd,&st)||!S_ISREG(st.st_mode)||st.st_nlink!=1||st.st_size<0)
             throw runtime_error("Not a readable regular file. Check the path with find_files.");
         if(size_t(st.st_size)>limit)
-            throw runtime_error(scanBudget?"Source view limited to 1 MiB.":
+            throw runtime_error(scanBudget?"File exceeds the 1 MiB source limit.":
                 "Whole file exceeds 12000 bytes. Use read_lines or list_functions for files up to 1 MiB.");
         string data;char buf[4096];ssize_t n;
         while((n=read(file.fd,buf,min(sizeof buf,limit-data.size()+1)))>0){
@@ -216,10 +216,40 @@ struct Agent {
             return matches+summary+"]";
         }
     };
-    /// Permit exactly the listed read-only shell strings without extra approval. Never broaden to
-    /// substring/prefix matching or shell composition.
+    /// Permit risk-free read-only shell commands without extra approval: exact strings, or a known
+    /// read-only program with plain arguments. Any shell composition, redirection, expansion or
+    /// globbing character forces the approval prompt; unknown programs always ask.
     static bool routineInspection(const string& c){
-        return c=="pwd"||c=="/usr/bin/ls"||c=="/usr/bin/ls -la"||c=="/usr/bin/ls -l";
+        static const set<string> exact={"pwd","/usr/bin/ls","/usr/bin/ls -la","/usr/bin/ls -l"};
+        if(exact.count(c))return true;
+        istringstream input(c);
+        vector<string> words;
+        for(string word;input>>word;)words.push_back(word);
+        if(words.empty())return false;
+        for(const auto& word:words)
+            if(word.find_first_of(";|&><$`()[]{}!*?~\"'\\#\n")!=string::npos)return false;
+        auto program=words[0];
+        if(auto slash=program.rfind('/');slash!=string::npos)program=program.substr(slash+1);
+        if(program=="git"&&words.size()>=2){
+            static const set<string> sub={"status","log","diff","show","branch","tag","ls-files",
+                "shortlog","blame","rev-parse","describe","remote","reflog","whatchanged","grep"};
+            if(sub.count(words[1]))return true;
+            // git config lists by default; only flag-style or -l invocations may not write.
+            return words[1]=="config"&&(words.size()==2||words[2].rfind("--",0)==0||words[2]=="-l");
+        }
+        if(program=="find"){
+            for(const auto& word:words)
+                if(word=="-delete"||word=="-exec"||word=="-ok"||word=="-okdir"||word=="-okexec"||
+                   word=="-fls"||word=="-fprint"||word=="-fprintf"||word=="-fprint0")return false;
+            return true;
+        }
+        static const set<string> readers={"ls","cat","head","tail","wc","file","stat","du","df","tree",
+            "grep","egrep","fgrep","rg","which","whereis","type","pwd","whoami","hostname","uname",
+            "arch","date","uptime","id","free","env","printenv","basename","dirname","realpath",
+            "readlink","md5sum","sha1sum","sha256sum","sort","uniq","cut","column","diff","tac","rev",
+            "nl","numfmt","lsblk","lscpu","lsusb","lsmod","lsof","ps","ldd","size","nm","strings",
+            "od","xxd","echo","printf","true","false","test"};
+        return readers.count(program);
     }
     /// Recognize exact routine build/test commands. Only an explicit build scope may rely on this
     /// allowlist; make/build scripts can themselves execute code.
@@ -250,7 +280,7 @@ struct Agent {
         {"type":"function","function":{"name":"plan_task","description":"Optional plan for requested plans or complex work. Track up to 12 steps. Skip for routine actions.","parameters":{"type":"object","properties":{"steps":{"type":"array","minItems":1,"maxItems":12,"items":{"type":"string","minLength":1,"description":"Up to 300 UTF-8 bytes."}}},"required":["steps"]}},"group":"observe"},
         {"type":"function","function":{"name":"plan_status","description":"Show remaining steps in the current plan.","parameters":{"type":"object","properties":{}}},"group":"observe"},
         {"type":"function","function":{"name":"plan_step","description":"Record a completed step with evidence from a result. Verify the action separately.","parameters":{"type":"object","properties":{"step":{"type":"integer","minimum":1,"maximum":12},"evidence":{"type":"string"}},"required":["step","evidence"]}},"group":"observe"},
-        {"type":"function","function":{"name":"job_start","description":"Propose one asynchronous noninteractive shell job. Use tty instead for sudo or other interactive commands. Requires terminal user approval unless explicit build scope covers an exact build command.","parameters":{"type":"object","properties":{"command":{"type":"string"}},"required":["command"]}},"group":"action"},
+        {"type":"function","function":{"name":"job_start","description":"Propose one asynchronous noninteractive shell job. Use tty instead for sudo or other interactive commands. Requires terminal user approval unless Decision Mode is OFF or explicit build scope covers an exact build command.","parameters":{"type":"object","properties":{"command":{"type":"string"}},"required":["command"]}},"group":"action"},
         {"type":"function","function":{"name":"job_status","description":"Wait for progress or completion of an existing supervised job. Quiet jobs use longer cancellable waits; return status and bounded untrusted output.","parameters":{"type":"object","properties":{"id":{"type":"string"}},"required":["id"]}},"group":"observe"},
         {"type":"function","function":{"name":"job_cancel","description":"Cancel the current supervised job after user approval.","parameters":{"type":"object","properties":{"id":{"type":"string"}},"required":["id"]}},"group":"action"},
         {"type":"function","function":{"name":"window_start","description":"Open a user-requested program in a separate desktop terminal or GUI window using exact argv, with human approval. Set observe true only for non-secret content; never for sudo/password work. Returns managed ID while chat remains available.","parameters":{"type":"object","properties":{"program":{"type":"string"},"args":{"type":"array","items":{"type":"string"}},"mode":{"type":"string","enum":["terminal","gui"]},"scope":{"type":"string"},"observe":{"type":"boolean"}},"required":["program","args","mode","scope","observe"],"additionalProperties":false}},"group":"action"},
@@ -262,7 +292,7 @@ struct Agent {
         {"type":"function","function":{"name":"window_close","description":"Close the exact managed window/session or process group after terminal user approval.","parameters":{"type":"object","properties":{"id":{"type":"string"}},"required":["id"],"additionalProperties":false}},"group":"action"},
         {"type":"function","function":{"name":"search_text","description":"Find literal text on one line in visible project files up to 1 MiB. Reports partial results.","parameters":{"type":"object","properties":{"term":{"type":"string"}},"required":["term"]}},"group":"file"},
         {"type":"function","function":{"name":"inspect_file","description":"Read metadata of a project file without changing it.","parameters":{"type":"object","properties":{"path":{"type":"string"}},"required":["path"]}},"group":"file"},
-        {"type":"function","function":{"name":"apply_patch","description":"Replace one unique exact text occurrence in a project file.","parameters":{"type":"object","properties":{"path":{"type":"string"},"old":{"type":"string"},"new":{"type":"string"}},"required":["path","old","new"]}},"group":"action"},
+        {"type":"function","function":{"name":"apply_patch","description":"Replace one unique exact match. File up to 1 MiB before and after. Each of old and new up to 12000 bytes. Use read_lines for context.","parameters":{"type":"object","properties":{"path":{"type":"string"},"old":{"type":"string"},"new":{"type":"string"}},"required":["path","old","new"]}},"group":"action"},
         {"type":"function","function":{"name":"find_files","description":"Find visible project files by filename substring. Empty matches all.","parameters":{"type":"object","properties":{"term":{"type":"string"}},"required":["term"]}},"group":"file"},
         {"type":"function","function":{"name":"read_text","description":"Read a project text file up to 12000 bytes. For larger files use read_lines.","parameters":{"type":"object","properties":{"path":{"type":"string"}},"required":["path"]}},"group":"file"},
         {"type":"function","function":{"name":"shell","description":"Run one noninteractive Bash command in the project directory. Prefer a dedicated file tool when it fits. Carry handles any approval. Use tty for sudo or interaction. Returns output and exit code. Timeout 120s.","parameters":{"type":"object","properties":{"command":{"type":"string"}},"required":["command"],"additionalProperties":false}},"group":"action"},
@@ -301,7 +331,7 @@ struct Agent {
         string label=task=="ask"?"ask":task=="files"?"/read --files":"/"+task;
         if(visible("read_text"))label+=" | files: read";
         if(visible("write_text"))label+=writesEnabled(task)?" + edit":" + ask to edit";
-        if(visible("shell"))label+=" | Bash: approval except presets";
+        if(visible("shell"))label+=tuning.decisions?" | Bash: approval except risk-free reads":" | Bash: free except sudo";
         if(visible("fetch_url"))label+=" | web: read";
         if(visible("download_file"))label+=" | download: approval";
         if(task=="chat")label+=" | no tools";
@@ -452,11 +482,12 @@ struct Agent {
     /// Dispatch project-bound actions and return structured approval and result metadata.
     /// @param name Exact supported tool name.
     /// @param obj Strictly parsed model arguments, still untrusted.
-    /// @param decisions Whether to offer optional choices. Downloads always require approval.
+    /// @param decisions Whether to offer optional choices and require bash approvals. Downloads always require approval.
     /// @return Untrusted tool result or refusal; malformed input may throw.
-    /// @note Decisions OFF never grants scope, shell, general writes or TTY authority; web reads are independent of decisions.
+    /// @note Decisions OFF lets plain bash run without approval prompts; sudo/tty always confirms.
+    /// It never grants scope or general writes; web reads are independent of decisions.
     /// Native file paths stay descriptor-relative with O_NOFOLLOW. Preserve bounds,
-    /// unique patch checks, concurrent-content checks and atomic replacement.
+    /// unique matches, 12,000 bytes per patch field, 1 MiB per patched file and atomic replacement.
     string run(const string& name,const J& obj,bool decisions,ToolOutcome* outcome=nullptr){
         auto report=[&](ToolStatus status,string message){
             if(outcome)outcome->status=status;
@@ -521,7 +552,7 @@ struct Agent {
             if(command.empty()||command.size()>32768||terminalText(command)!=command)
                 throw runtime_error("Invalid job command.");
             if(directSudo(command))return report(ToolStatus::scopeDenied,"Use tty for sudo; interactive commands cannot run as background jobs.");
-            if(!(scope=="build"&&routineBuild(command))){
+            if(decisions&&!(scope=="build"&&routineBuild(command))){
                 auto approval=approve("Start asynchronous job",command,"Bash runs with user's permissions");
                 if(approval!="Approved by terminal user.")return approval;
             }
@@ -601,7 +632,7 @@ struct Agent {
             const bool tty=name=="tty"||directSudo(command);
             if(tty&&!humanTerminal())return report(ToolStatus::terminalUnavailable,"Denied: sudo and interactive commands require a human-operated terminal with visible input and output.");
             const bool separate=tty&&chatSession&&WindowManager::terminalAvailable();
-            if(tty||(!routineInspection(command)&&!(scope=="build"&&routineBuild(command)))){
+            if(tty||(decisions&&(!routineInspection(command)&&!(scope=="build"&&routineBuild(command))))){
                 string consequence=tty?(separate?"A separate human terminal opens; enter passwords only at the real OS prompt. Carry can check status or close; no model input or output.":"The command receives your real terminal. Enter passwords only at the OS prompt."):"Bash runs with your permissions.";
                 auto answer=approve(tty?"Interactive terminal approval":"Proposed action",tty?command:proposal(),consequence,"Execute");
                 if(answer!="Approved by terminal user.")return answer;
@@ -702,15 +733,31 @@ struct Agent {
         }
         if(name=="read_text")return readText(dir,file);
         if(name=="inspect_file"){struct stat st{};if(fstatat(dir,file.c_str(),&st,AT_SYMLINK_NOFOLLOW)||!S_ISREG(st.st_mode)||st.st_nlink!=1)throw runtime_error("Not a regular project file");return "Size bytes: "+to_string(st.st_size)+" | modified: "+to_string(st.st_mtim.tv_sec);}
-        string data=name=="write_text"?field(obj.get(),"content"):"";
-        if(data.size()>12000)throw runtime_error("Proposal too large.");
+        const bool patch=name=="apply_patch";
+        const string proposed=field(obj.get(),name=="write_text"?"content":"new");
+        const string oldText=patch?field(obj.get(),"old"):"";
+        if(patch&&oldText.empty())throw runtime_error("Empty patch match");
+        if(proposed.size()>SourceView::limit||oldText.size()>SourceView::limit)
+            throw runtime_error(patch?"Patch old and new must each fit in 12000 bytes.":"Proposal too large.");
         struct stat old{};
         bool exists=!fstatat(dir,file.c_str(),&old,AT_SYMLINK_NOFOLLOW);
         if(!exists&&errno!=ENOENT)throw runtime_error("Kan bestand niet controleren.");
-        string prior=exists?readText(dir,file):"";
-        if(name=="apply_patch"){
-            if(!exists)throw runtime_error("Patch target missing");
-            auto oldText=field(obj.get(),"old"),replacement=field(obj.get(),"new");if(oldText.empty())throw runtime_error("Empty patch match");auto pos=prior.find(oldText);if(pos==string::npos||prior.find(oldText,pos+1)!=string::npos)throw runtime_error("Patch requires one unique exact match. Read current text and include surrounding lines.");data=prior;data.replace(pos,oldText.size(),replacement);if(data.size()>12000)throw runtime_error("Patched file too large");
+        if(patch&&!exists)throw runtime_error("Patch target missing");
+        // Each read gets its own limit, including the conflict check and optional verification.
+        auto readTarget=[&]{
+            size_t budget=TextSearch::fileLimit;
+            return readText(dir,file,patch?&budget:nullptr);
+        };
+        const string prior=exists?readTarget():"";
+        string data=proposed;
+        if(patch){
+            auto pos=prior.find(oldText);
+            if(pos==string::npos||prior.find(oldText,pos+1)!=string::npos)
+                throw runtime_error("Patch requires one unique exact match. Read current text and include surrounding lines.");
+            if(prior.size()-oldText.size()+proposed.size()>TextSearch::fileLimit)
+                throw runtime_error("Patched file would exceed 1 MiB.");
+            data=prior;
+            data.replace(pos,oldText.size(),proposed);
         }
         if(exists&&prior==data)return "Unchanged.";
         if(exists&&old.st_uid!=geteuid())throw runtime_error("Not an owned file.");
@@ -718,7 +765,7 @@ struct Agent {
             auto answer=approve("Proposed action",proposal(),"Carry creates or replaces a file.","Execute");
             if(answer!="Approved by terminal user.")return answer;
         }
-        cout<<"Voorgestelde tekst ("<<data.size()<<" bytes)\n";preview(data);
+        cout<<"Voorgestelde tekst ("<<proposed.size()<<" bytes)\n";preview(proposed);
         string tmp=".carry-"+to_string(random_device{}());
         Handle dest(openat(dir,tmp.c_str(),O_EXCL|O_CREAT|O_WRONLY|O_NOFOLLOW|O_CLOEXEC,0600));
         if(dest.fd<0)throw runtime_error("Kan niet schrijven.");
@@ -726,13 +773,13 @@ struct Agent {
             if(write(dest.fd,data.data(),data.size())!=(ssize_t)data.size()||
                (exists&&fchmod(dest.fd,old.st_mode&0777))||fsync(dest.fd))
                 throw runtime_error("Schrijven mislukt.");
-            if(exists&&readText(dir,file)!=prior)throw runtime_error("Bestand intussen gewijzigd.");
+            if(exists&&readTarget()!=prior)throw runtime_error("Bestand intussen gewijzigd.");
             if(syscall(SYS_renameat2,dir,tmp.c_str(),dir,file.c_str(),exists?0:RENAME_NOREPLACE))
                 throw runtime_error("Opslaan mislukt.");
         }catch(...){unlinkat(dir,tmp.c_str(),0);throw;}
         if(tuning.verify){
             bool matches=false;
-            try{matches=readText(dir,file)==data;}catch(const runtime_error&){}
+            try{matches=readTarget()==data;}catch(const runtime_error&){}
             if(!matches)throw runtime_error("File saved but verification failed. Inspect current content before retrying.");
             verified("saved bytes");
         }

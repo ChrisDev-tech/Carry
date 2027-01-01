@@ -110,6 +110,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Fixture) as server:
             assert "HTTP 200" in action("fetch_url",{"url":url+"/text"})
 
             assert "HTTP 200" in action("fetch_url",{"url":url+"/text"},scope="")
+            # With decisions on, declining a shell write must leave the project untouched.
+            assert "Declined" in action("shell",{"command":"touch not-run"},scope="",approval="n")
+            assert not (work/"not-run").exists()
             child.sendline("/decision off");child.expect_exact("Decision Mode OFF");child.expect_exact("Carry > ")
             child.sendline("/verify on");child.expect_exact("Verify changes ON");child.expect_exact("Carry > ")
             assert "Downloaded HTTP 200" in download("automatic.bin",approval="y")
@@ -119,11 +122,12 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Fixture) as server:
             before=list(HITS)
             assert "Declined" in download("blocked.bin",approval="n")
             assert before==HITS and not (work/"blocked.bin").exists()
-            # General file write, Bash/sudo/interactive commands remain separately confirmed.
+            # With decisions off, plain shell runs directly. File tools and sudo still ask.
             assert "Declined" in action("write_text",{"path":"not-written","content":"x"},scope="",approval="n")
-            assert "Declined" in action("shell",{"command":"touch not-run"},scope="",approval="n")
+            assert "Exit code 0" in action("shell",{"command":"touch shell-ran"},scope="")
+            assert (work/"shell-ran").is_file()
             assert "Declined" in action("shell",{"command":"sudo id"},scope="",approval="n")
-            assert not (work/"not-written").exists() and not (work/"not-run").exists()
+            assert not (work/"not-written").exists()
             # Neither a non-online task, unsafe path, existing target nor invalid URL sends a GET.
             before=list(HITS)
             for scope in ("/read","/work","/build",""):
@@ -163,4 +167,4 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Fixture) as server:
         finally:
             child.close(force=True);RACE.set()
     server.shutdown()
-print("PASS: Decision ON/OFF GET/download, binary payload not sent to model, path/scope/overwrite/redirect/size/error/cancellation protections; shell and sudo still prompt.")
+print("PASS: Decision ON/OFF GET/download, binary payload isolation, path/scope/overwrite/redirect/size/error/cancellation protections, shell decisions and sudo approval.")

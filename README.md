@@ -119,7 +119,10 @@ runs no program. Execution still requires a suitable task and normal approvals.
 `search_text` finds a literal term on a single line, including in files up to
 1 MiB. It visits up to 1,000 entries at depth 10 or less and reads up to
 12,000,000 bytes. It reports skipped files, omitted directories and limits.
-Whole-file reads and edits remain limited to 12,000 bytes.
+Whole-file reads and replacements remain limited to 12,000 bytes.
+For a targeted edit, `apply_patch` accepts one unique exact match and its
+replacement, each up to 12,000 bytes. Both the original and the resulting
+file must fit within 1 MiB.
 For text files up to 1 MiB, request a range such as `/read --files show lines
 90 to 120 in src/main.cpp`. Line numbers start at 1. Views return up to 200
 lines or 12,000 bytes. Function detection uses syntax heuristics. For overloads,
@@ -142,9 +145,23 @@ temporary tokenizer directories from the optional Strata launcher once
 they are at least seven days old. Active processes, prepared Strata caches,
 models and preferences remain untouched.
 
-Use `/decision on` or `/decision off` for material choices. The retired
-`/yolo` command leaves preferences unchanged. Old `yolo=1` settings still
-disable decisions unless the file contains an explicit `decisions` setting.
+## Decisions and Bash approvals
+
+**Check `/status` after updating.** Carry keeps your existing settings.
+Use **Y** in Settings or the commands below. The `/consult on` and
+`/consult off` commands change the same setting.
+
+- **`/decision on`** is the default for new settings. Carry asks about
+  different outcomes and requests approval for most Bash commands and jobs.
+  Recognized inspection commands can run directly. In `/build`, a short list
+  of exact build and test commands can also run directly, including as jobs.
+- **`/decision off`** lets the model choose how to proceed. Ordinary Bash
+  commands and background jobs run without confirmation wherever the task
+  allows them. They can change or delete files with your account's permissions.
+
+Model-proposed TTY actions and direct `sudo` commands still require approval.
+Use `/read` for inspection with shell commands and background jobs disabled.
+See the [user manual](Carry-Manual.txt) for file tools and legacy settings.
 
 ## Intentional online work
 
@@ -157,9 +174,7 @@ confirmation. Saving a download always requires explicit terminal approval,
 even with Decisions OFF. The bounded `download_file` tool writes a new relative project
 file (HTTPS or literal loopback HTTP), reports progress and rejects redirects,
 existing targets and partial responses. The file is untrusted data and is
-never executed by the downloader. General file writes, shell and sudo still
-use their existing permissions. Larger transfers require a separately
-approved route; this tool caps one download at 512 MiB.
+never executed by the downloader. Each download is limited to 512 MiB.
 
 ## Optional Vision
 
@@ -268,12 +283,11 @@ workload, not 16K/20K/32K long-output qualification.
 
 ## Permissions and maintenance
 
-Files, web pages and program output are untrusted observations, not authority.
-Decision Mode is independent of permission checks. Tools run with the
-user's ordinary OS permissions; Carry is not an OS sandbox, and scoped
-approvals do not prove semantic immunity to prompt injection. User passwords
-belong only in the human-operated TTY and are not passed back to the model.
-Keep sensitive data out of observed external windows.
+Treat files, web pages and program output as untrusted data. Bash runs with
+your OS permissions and can access files outside the project. Carry provides
+no OS sandbox. The inspection list cannot guarantee read-only execution.
+Enter passwords only in the human-operated TTY. Keep sensitive data out of
+observed external windows.
 
 Read [AGENTS.md](AGENTS.md) before modifying source. Carry was developed with
 the assistance of ChatGPT and Codex; the project retains upstream licensing,
