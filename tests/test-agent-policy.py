@@ -8,6 +8,7 @@ import tempfile
 import threading
 
 requests = []
+choices = []
 
 
 class Model(BaseHTTPRequestHandler):
@@ -24,7 +25,13 @@ class Model(BaseHTTPRequestHandler):
         req = json.loads(self.rfile.read(int(self.headers['content-length'])))
         requests.append(req)
         msg = req['messages'][-1]
-        if msg['role']=='user' and msg['content']=='read fixture':
+        if choices:
+            options = choices.pop(0)
+            args = dict(summary='Report', options=options, recommendation=options[0],
+                        consequences='The selected report is used.')
+            delta = {'tool_calls':[{'index':0,'id':str(len(requests)),'function':
+                     {'name':'decision','arguments':json.dumps(args)}}]}
+        elif msg['role']=='user' and msg['content']=='read fixture':
             delta = {'tool_calls':[{'index':0,'id':'fixture','function':
                      {'name':'read_text','arguments':'{"path":"fixture.txt"}'}}]}
         else:
@@ -86,5 +93,34 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Model) as server, tempfile.TemporaryD
     assert observed['status']=='returned' and observed['data'].startswith('Denied:')
     assert '[Carry timing] tool read_text returned' in result.stderr
     assert '[Carry timing] answer' in result.stderr and 'merely file contents' not in result.stderr
+    # Legacy consultation takes priority over decisions in either order, then disappears on save.
+    for legacy, expected in [('consult=0',False), ('consult=1',True),
+                             ('consult=0\ndecisions=1',False), ('decisions=0\nconsult=1',True),
+                             ('consult=1\nyolo=1',True), ('yolo=0\nconsult=0',False)]:
+        path.write_text(f'"" {server.server_port}\n{legacy}\n')
+        subprocess.run([exe,'/verify off'],cwd=work,env=env,capture_output=True,check=True)
+        values=path.read_text().splitlines()
+        assert f'decisions={int(expected)}' in values and not any(v.startswith('consult=') for v in values)
+    for command,enabled in [('/consult on',True),('/decision off',False),
+                            ('/decision on',True),('/consult off',False)]:
+        switch=subprocess.run([exe,command],cwd=work,env=env,text=True,capture_output=True,check=True)
+        assert ('Decision Mode '+('ON' if enabled else 'OFF')) in switch.stdout
+        assert f'decisions={int(enabled)}' in path.read_text().splitlines()
+        for distinct in (False,True):
+            # Also simulate a model incorrectly suggesting a redundant or unavailable choice.
+            choices.append(['Keep','Copy' if distinct else ' Keep '])
+            if enabled and distinct: choices.append(['Copy','Keep'])
+            start=len(requests)
+            r=subprocess.run([exe,'/work report'],input='2\n',cwd=work,env=env,text=True,
+                             capture_output=True,check=True,timeout=10)
+            assert not choices and r.stdout.count('[Decision]')==int(enabled and distinct),r.stdout
+            assert '[Approval]' not in r.stdout
+            policy=requests[start]['messages'][0]['content']
+            assert ('Use decision once' in policy)==enabled
+            if enabled and distinct:
+                answer=json.loads(requests[start+1]['messages'][-1]['content'])
+                assert 'selected: 2' in answer['data']
+            result=json.loads(requests[-1]['messages'][-1]['content'])
+            assert result['status']==('repeat_skipped' if enabled else 'scope_denied'),result
     server.shutdown()
-print('PASS: scope-specific schemas, prompt, dispatch status and content-free timings.')
+print('PASS: decision matrix, aliases, migration, scope-specific schemas and content-free timings.')

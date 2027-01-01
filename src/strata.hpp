@@ -45,7 +45,7 @@ constexpr int strataMinWindow=20096, nemoMinWindow=strataMinWindow;
 const fs::path profileRoot=fs::absolute(base);
 const fs::path legacyStrata=fs::path(home)/"Applications"/"Carry-Strata";
 const fs::path managedRuntime=fs::path(home)/".local/share/Carry/strata-cu124-sm75-v1";
-const fs::path strataLog=profileRoot/"carry-server.log";
+const fs::path strataLog=logsRoot/"carry-server.log";
 int strataPort=0,activeSlots=0;
 bool installOffered=false;
 

@@ -3,9 +3,9 @@
 // ├─ fittedOutput | L18 | contract L12
 // ├─ parseOutput | L25 | contract L24
 // ├─ Tuning::automatic | L41 | contract L39
-// ├─ Tuning::read | L44 | contract L42
-// ├─ Tuning::write | L66 | contract L64
-// └─ Tuning::temperature | L70 | contract L69
+// ├─ Tuning::read | L43 | contract L42
+// ├─ Tuning::write | L64 | contract L63
+// └─ Tuning::temperature | L68 | contract L67
 // END CARRY SOURCE MAP
 // Output 0 selects a bounded automatic completion within the fitted context.
 constexpr int maxCarryContext=200000, minOutput=16000, unknownApiOutput=20000, inputReserve=4096;
@@ -32,15 +32,14 @@ int parseOutput(string value){
 struct Tuning {
     int window=0, warmth=25, layers=-1;
     bool compact=true;
-    bool decisions=true, consult=false, verify=false;
-    bool decisionsLoaded=false,outputCapLoaded=false;
+    bool decisions=true, verify=false;
+    bool decisionsLoaded=false,consultLoaded=false,outputCapLoaded=false;
     int output=0;
     int cpuThreads=0; // Session only. Zero keeps automatic generation and prompt counts.
     /// Report whether threads/context/layers/temperature use the AutoFit defaults; output may be
     /// independently overridden.
     bool automatic() const{return !cpuThreads&&!window&&layers==-1&&warmth==25;}
-    /// Read a single preference line with range checks and legacy yolo/output migration. No effect
-    /// on unrecognized keys. Only verify=1 enables optional post-write checks.
+    /// Read one preference line. Legacy consult wins over decisions, then yolo, in any order.
     void read(const string& line){
         istringstream in(line);
         string key;
@@ -50,9 +49,9 @@ struct Tuning {
         if(key=="warmth"&&n>=0&&n<=200)warmth=n;
         if(key=="layers"&&n>=-1&&n<=999)layers=n;
         if(key=="compact")compact=n!=0;
-        if(key=="yolo"&&!decisionsLoaded)decisions=n==0;
-        if(key=="decisions"){decisions=n!=0;decisionsLoaded=true;}
-        if(key=="consult")consult=n!=0;
+        if(key=="yolo"&&!decisionsLoaded&&!consultLoaded)decisions=n==0;
+        if(key=="decisions"&&!consultLoaded){decisions=n!=0;decisionsLoaded=true;}
+        if(key=="consult"){decisions=n!=0;consultLoaded=true;}
         if(key=="verify")verify=n==1;
         // Legacy settings stored a fixed default of 20000; use explicit output-cap
         // for the new format, migrate that old default to Auto.
@@ -61,10 +60,9 @@ struct Tuning {
             output=n;outputCapLoaded=true;
         }
     }
-    /// Serialize tuning, verification and mode settings using stable keys. Caller owns atomic file
-    /// replacement.
+    /// Write one decisions key after migration. The caller owns atomic replacement.
     void write(ostream& o)const{
-        o<<"context="<<window<<"\nwarmth="<<warmth<<"\nlayers="<<layers<<"\ncompact="<<compact<<"\ndecisions="<<decisions<<"\nconsult="<<consult<<"\nverify="<<verify<<"\noutput-cap="<<output<<"\n";
+        o<<"context="<<window<<"\nwarmth="<<warmth<<"\nlayers="<<layers<<"\ncompact="<<compact<<"\ndecisions="<<decisions<<"\nverify="<<verify<<"\noutput-cap="<<output<<"\n";
     }
     /// Convert stored sampling temperature hundredths into two-decimal display text.
     string temperature()const{

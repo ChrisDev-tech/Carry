@@ -90,7 +90,7 @@ with tempfile.TemporaryDirectory() as d:
         assert r.stderr.count(planning)==1 and r.stderr.count(loading)==1
         assert "\x1b" not in r.stderr and not (set(r.stderr)&set(frames)),r.stderr
     # Cancel inside the real first-run probe; do not start an engine or leave terminal output active.
-    marker=data/"launch-pid";marker.unlink(missing_ok=True)
+    marker=data/"logs"/"launch-pid";marker.unlink(missing_ok=True)
     (home/"Applications/Carry-Strata/nemochonk-pr10138/autofit.py").write_text("import time\ntime.sleep(10)\n")
     p=pexpect.spawn(str(exe),["test"],cwd=d,env=env,encoding="utf-8",timeout=12,dimensions=(25,60))
     try:

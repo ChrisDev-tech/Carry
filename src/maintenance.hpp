@@ -6,7 +6,7 @@
 // ├─ cleanTokenizer | L48 | contract L47
 // ├─ expiredReady | L70 | contract L69
 // ├─ cleanupTemporary | L89 | contract L88
-// └─ doctor | L107 | contract L106
+// └─ doctor | L111 | contract L110
 // END CARRY SOURCE MAP
 #pragma once
 #include <charconv>
@@ -44,8 +44,8 @@ bool staleInventory(int fd,set<string> files,const string& directory=""){
     }
 }
 
-/// Remove only an abandoned launcher scratch tree under its matching runtime's idle lock.
-bool cleanTokenizer(int root,const string& name){
+/// Check the exact launcher scratch path and idle runtime lock before removing old files.
+bool cleanTokenizer(int root,const fs::path& parent,const string& name){
     if(name.size()!=19||name.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_",11)!=string::npos||
        !staleEntry(root,name,true))return false;
     Handle lock(open((strataRoot/"logs/active.lock").c_str(),O_WRONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC));
@@ -57,7 +57,7 @@ bool cleanTokenizer(int root,const string& name){
     auto config=Stream::strictObject(Agent::readText(work.fd,"config.json"));
     if(!config||Stream::value(config.get(),"arch")!="nemochonk"||
        Stream::value(config.get(),"exe")!=(nemochonkRoot/"build/strata-nemochonk").string()||
-       Stream::value(config.get(),"tokenizer")!=(base/name/"tokenizer").string())return false;
+       Stream::value(config.get(),"tokenizer")!=(parent/name/"tokenizer").string())return false;
     Handle tokens(openat(work.fd,"tokenizer",O_RDONLY|O_NOFOLLOW|O_DIRECTORY|O_CLOEXEC));
     const set<string> expected={"vocab.json","merges.txt","token_type.json","tokenizer.json","chat_template.jinja"};
     if(tokens.fd<0||!staleInventory(tokens.fd,expected))return false;
@@ -85,21 +85,25 @@ bool expiredReady(int root,const string& name){
            json_object_is_type(port,json_type_int)&&json_object_get_int(port)>0&&json_object_get_int(port)<=65535;
 }
 
-/// Sweep a bounded number of launcher leftovers in Carry's data root only. Fail closed on errors.
+/// Check the current and legacy launcher scratch locations. Leave all logs and other data alone.
 unsigned cleanupTemporary(){
-    auto entries=maintenanceDirectory(AT_FDCWD,base.c_str());
-    if(!entries)return 0;
     unsigned removed=0;
-    int root=dirfd(entries.get());
-    for(unsigned i=0;i<512&&removed<16;++i){
-        auto item=readdir(entries.get());
-        if(!item)break;
-        string name=item->d_name;
-        try{
-            if(expiredReady(root,name)&&!unlinkat(root,name.c_str(),0))++removed;
-            if(name.rfind(".nemochonk-",0)==0&&cleanTokenizer(root,name))++removed;
-        }catch(const runtime_error&){continue;}
-    }
+    auto sweep=[&](auto entries,const fs::path& parent){
+        if(!entries)return;
+        int root=dirfd(entries.get());
+        for(unsigned i=0;i<512&&removed<16;++i){
+            auto item=readdir(entries.get());
+            if(!item)break;
+            string name=item->d_name;
+            try{
+                if(parent==base&&expiredReady(root,name)&&!unlinkat(root,name.c_str(),0))++removed;
+                if(name.rfind(".nemochonk-",0)==0&&cleanTokenizer(root,parent,name))++removed;
+            }catch(const runtime_error&){continue;}
+        }
+    };
+    sweep(maintenanceDirectory(AT_FDCWD,base.c_str()),base);
+    auto portable=maintenanceDirectory(AT_FDCWD,activityRoot().c_str());
+    if(portable)sweep(maintenanceDirectory(dirfd(portable.get()),"logs"),logsRoot);
     return removed;
 }
 

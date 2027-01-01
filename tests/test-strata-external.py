@@ -119,7 +119,7 @@ with tempfile.TemporaryDirectory() as tmp:
         (data/"carry.settings").write_text(f'"models/{name}"\nengine=strata\n')
         result=run("say hello")
         assert "EXTERNAL_OK" in result.stdout and route in result.stderr and f"context {expected_ctx}" in result.stderr,(result.stdout,result.stderr)
-        assert (data/"carry-server.log").is_file() and not list(data.glob("ready-*.json"))
+        assert (data/"logs"/"carry-server.log").is_file() and not (data/"carry-server.log").exists() and not list(data.glob("ready-*.json"))
     assert not old.exists()
 
     # Native binary's data path is not redirected by an unrelated stale dist AppImage.
@@ -129,7 +129,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (direct/"carry.settings").write_text('"models/qwen.gguf"\nengine=strata\n')
     (binary/"dist").mkdir();(binary/"dist/Carry.AppImage").touch()
     result=run("say hello",CARRY_DATA=str(direct),CARRY_STRATA_ROOT=str(moved/"Carry-Strata"))
-    assert "EXTERNAL_OK" in result.stdout and (direct/"carry-server.log").is_file()
+    assert "EXTERNAL_OK" in result.stdout and (direct/"logs"/"carry-server.log").is_file()
     assert not (binary/"dist/TempFiles Carry").exists()
 
     # Existing home runtime still works without a portable sidecar.

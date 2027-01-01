@@ -116,13 +116,22 @@ with tempfile.TemporaryDirectory(prefix="Carry portable state ") as tmp:
         exe=str(runtime/"nemochonk-pr10138/build/strata-nemochonk"),tokenizer=str(scratch/"tokenizer"))))
     for member in ("vocab.json","token_type.json","merges.txt","tokenizer.json","chat_template.jinja"):
         (scratch/"tokenizer"/member).touch()
-    for path in [scratch,ready,active,*scratch.rglob("*")]:os.utime(path,(1,1))
+    portable=explicit/"logs"/scratch.name
+    shutil.copytree(scratch,portable)
+    config=json.loads((portable/"config.json").read_text())
+    config["tokenizer"]=str(portable/"tokenizer")
+    (portable/"config.json").write_text(json.dumps(config))
+    keep=portable.parent/"test.log"
+    keep.write_text("unchanged")
+    for path in [scratch,ready,active,portable,keep,*scratch.rglob("*"),*portable.rglob("*")]:
+        os.utime(path,(1,1))
     assert "Verify changes OFF" in run(exe,env,"/doctor") and ready.exists()
     with (runtime/"logs/active.lock").open("w") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         output=run(exe,env,lines="/doctor\n/verify on\n/stop\n")
         assert "expired entries removed 1" in output and "Verify changes ON" in output
         assert not ready.exists() and active.exists() and link.is_symlink() and fresh.exists() and scratch.exists()
+        assert portable.exists()
     extra=scratch/"keep.gguf"
     extra.touch()
     os.utime(scratch,(1,1))
@@ -131,4 +140,5 @@ with tempfile.TemporaryDirectory(prefix="Carry portable state ") as tmp:
     os.utime(scratch,(1,1))
     assert "Verify changes OFF" in run(exe,env,"/verify off")
     assert not scratch.exists() and active.exists() and a.exists()
+    assert not portable.exists() and keep.read_text()=="unchanged"
 print("PASS: shared temporary root, independent profiles, remembered GGUFs, fresh location, exact rebind and safe reset")

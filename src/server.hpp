@@ -8,10 +8,10 @@
 // ├─ Plan::withExpertCache | L209 | contract L206
 // ├─ Server::rejectCpuRefit | L255 | contract L254
 // ├─ Server::rejectExpertCache | L257 | contract L256
-// ├─ Server::expertCacheReady | L263 | contract L261
-// ├─ Server::newKey | L276 | contract L275
-// ├─ Server::release | L286 | contract L284
-// ├─ Server::startStrata | L301 | contract L300
+// ├─ Server::expertCacheReady | L262 | contract L261
+// ├─ Server::newKey | L275 | contract L274
+// ├─ Server::release | L285 | contract L283
+// ├─ Server::startStrata | L300 | contract L299
 // ├─ Server::~Server | L371 | contract L370
 // ├─ Server::stop | L374 | contract L372
 // ├─ Server::running | L394 | contract L392
@@ -255,14 +255,13 @@ struct Server {
     void rejectCpuRefit(){if(!selected.empty())rejectedCpuRefits.insert((base/selected).lexically_normal());}
     /// Disable the optional cache for this model in this session, not in saved preferences.
     void rejectExpertCache(){if(!selected.empty())rejectedExpertModels.insert((base/selected).lexically_normal());}
-    fs::path socketPath;
+    fs::path socketPath,expertLog;
     J request(string path,json_object* body=nullptr,Stream* stream=nullptr,int* tokenCount=nullptr);
     string modelId();
-    /// Verify that llama actually allocated its optional expert cache, not merely accepted flags.
-    /// A private per-process server log is never returned to the model.
+    /// Verify expert allocation using this process's private portable log.
     bool expertCacheReady()const{
-        if(!activeExpertCache||socketPath.empty())return false;
-        ifstream log(socketPath.parent_path()/"expert-cache.log");
+        if(!activeExpertCache||expertLog.empty())return false;
+        ifstream log(expertLog);
         string line;size_t bytes=0;
         const string marker="MoE cache size =";
         while(getline(log,line)&&bytes<2*1024*1024){
@@ -281,13 +280,13 @@ struct Server {
     // Strata publishes the bound port only after loading; never probe an existing API.
     optional<StrataPlan> strata;
     fs::path ready;
-    /// Clear owned endpoint/socket and ready-file state, auth and active context/cache globals.
+    /// Clear owned endpoint, temporary log, ready file, auth and active context/cache globals.
     /// Does not kill a process; stop/running handle child lifecycle.
     void release(){
         error_code ec;
         if(!socketPath.empty()){
             fs::remove(socketPath,ec);
-            fs::remove(socketPath.parent_path()/"expert-cache.log",ec);
+            if(!expertLog.empty()){fs::remove(expertLog,ec);expertLog.clear();}
             fs::remove(socketPath.parent_path(),ec);
             socketPath.clear();
         }
@@ -297,11 +296,12 @@ struct Server {
         auth.clear();
         activeWindow=strataPort=activeSlots=0;
     }
-    /// Launch one Strata adapter under Carry's verified RAM cap, then check the private ready file.
+    /// Start a memory-limited Strata adapter with logs beside the portable launcher.
     void startStrata(StrataKind kind){
         stop();
         if(!hasStrata())throw runtime_error("Strata runtime missing. Select llama.cpp or Local API in /model.");
         fs::create_directories(profileRoot);
+        ensureLogs();
         auto modelPath=fs::canonical(base/selected);
         Host host(tuning.cpuThreads);
         MemoryLimit limit(host,false);
@@ -401,7 +401,7 @@ struct Server {
         release();
         pid=-1;return false;
     }
-    /// Launch a fitted local server with private auth and a RAM cap. Paging and CPU refit require a scope.
+    /// Start a memory-limited server with private auth and an optional portable expert log.
     void start(const Host& host,const GPU& card,const Plan& plan){
         MemoryLimit limit(host,true);
         if(!limit.scoped()&&(plan.paged||plan.cpuRefit))
@@ -413,9 +413,11 @@ struct Server {
         if(plan.mtp)cmd.insert(cmd.end(),{"--spec-type","draft-mtp","--spec-draft-n-max","2"});
         // Each instance gets a private endpoint, independent of the user's API.
         newKey();
+        if(plan.expertCache)ensureLogs();
         char dir[]="/tmp/carry-XXXXXX";
         if(!mkdtemp(dir))throw runtime_error("Kan geen tijdelijke servermap maken.");
         socketPath=fs::path(dir)/"llama.sock";
+        if(plan.expertCache)expertLog=logsRoot/("expert-cache-"+socketPath.parent_path().filename().string()+".log");
         cmd.insert(cmd.end(),{"--host",socketPath.string(),
             "--threads-http","2","--cache-ram","0","--no-cache-idle-slots",
             "--reasoning-format","deepseek","--no-ui","--no-agent",plan.paged?"--no-warmup":"--warmup"});
@@ -443,7 +445,7 @@ struct Server {
             int fd=open("/dev/null",O_RDWR);
             dup2(fd,0);dup2(fd,1);dup2(fd,2);
             if(plan.expertCache){
-                int log=open((socketPath.parent_path()/"expert-cache.log").c_str(),O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);
+                int log=open(expertLog.c_str(),O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);
                 if(log<0||dup2(log,2)<0)_exit(125);
                 close(log);
             }

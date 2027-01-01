@@ -77,6 +77,22 @@ with tempfile.TemporaryDirectory() as d:
     finally:
         c.close(force=True)
 
+    # The existing Y key and /consult must edit the same portable setting.
+    c, frame = open_menu(env, 80)
+    try:
+        c.send("hy")
+        save_and_exit(c)
+        assert "decisions=1" in prefs.read_text() and "consult=" not in prefs.read_text()
+    finally:
+        c.close(force=True)
+    c = pexpect.spawn(str(EXE), ["/consult off"], env=env, encoding="utf8", timeout=10)
+    try:
+        c.expect_exact("Decision Mode OFF")
+        c.expect(pexpect.EOF)
+        assert "decisions=0" in prefs.read_text() and "consult=" not in prefs.read_text()
+    finally:
+        c.close(force=True)
+
     prior = prefs.read_text()
     c, frame = open_menu(env, 120)
     try:

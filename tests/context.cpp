@@ -2,6 +2,7 @@
 #include "../src/main.cpp"
 #undef main
 #include <cassert>
+/// Exercise Carry runtime contracts including isolated project sessions and log cleanup.
 int main(int argc,char** argv){
     {
         Host fixture;fixture.quotaPercent=100;
@@ -34,15 +35,15 @@ int main(int argc,char** argv){
         add(history.get(),"system","system");
         add(history.get(),"user","old question");
         add(history.get(),"assistant","answer");
-        add(history.get(),"user","original");
-        size_t active=3;
+        add(history.get(),"user","original+private");
+        TurnControl turn(false,3);
         for(int i=1;i<=5;++i){
             add(history.get(),"assistant","action");
             add(history.get(),"tool","untrusted data");
             add(history.get(),"user","update"+to_string(i));
         }
-        while(json_object_array_length(history.get())>2)assert(compactHistory(history.get(),false,&active));
-        assert(active==1);
+        while(json_object_array_length(history.get())>2)assert(turn.compact(history.get(),false));
+        turn.removeHandover(history.get(),"original","+private");
         auto question=field(json_object_array_get_idx(history.get(),1),"content");
         string expected="original";
         for(int i=1;i<=5;++i)expected+="\n\nUser update: update"+to_string(i);
@@ -118,14 +119,37 @@ int main(int argc,char** argv){
     }
     // A runtime accepting cache flags without allocating a cache must not be reported active.
     {char dir[]="/tmp/carry-expert-log-XXXXXX";assert(mkdtemp(dir));Server srv;
-        srv.socketPath=fs::path(dir)/"llama.sock";srv.activeExpertCache=true;
-        auto log=fs::path(dir)/"expert-cache.log";
+        auto socket=fs::path(dir)/"socket";
+        fs::create_directory(socket);
+        srv.socketPath=socket/"llama.sock";srv.activeExpertCache=true;
+        auto log=fs::path(dir)/"TempFiles Carry"/"logs"/"expert-cache.log";
+        fs::create_directories(log.parent_path());
+        srv.expertLog=log;
         ofstream(log)<<"no layer has all of its experts in CPU memory, MoE cache is disabled\n";
         assert(!srv.expertCacheReady());
         ofstream(log)<<"init: Vulkan0 MoE cache size = 0.00 MiB for 3000 MiB of host experts\n";
         assert(!srv.expertCacheReady());
         ofstream(log)<<"init: Vulkan0 MoE cache size = 1024.00 MiB for 3000 MiB of host experts\n";
-        assert(srv.expertCacheReady());srv.release();assert(!fs::exists(dir));
+        assert(srv.expertCacheReady());srv.release();assert(!fs::exists(socket)&&!fs::exists(log));
+        fs::remove_all(dir);
+    }
+    // A known identifier does not transfer access between projects.
+    {
+        Agent a;a.start(".");a.begin("build");
+        auto owner=a.folder;
+        WindowManager::Session window;window.id="private";window.folder=owner;window.closed=true;
+        a.windows.sessions.push_back(window);
+        a.jobFolder=owner;a.jobs.id="private";
+        auto key=Stream::strictObject(R"({"id":"private"})");
+        assert(a.ownsJob()&&a.windows.list().find("private")!=string::npos);
+        a.start("..");
+        assert(!a.ownsJob()&&!a.pendingJobStatus("job_status",key));
+        assert(a.run("job_status",key,true)=="Unknown job ID.");
+        assert(a.run("job_cancel",key,true)=="Unknown job ID.");
+        assert(a.windows.list()=="No managed windows.");
+        try{a.windows.get("private",false);assert(false);}catch(const runtime_error&){}
+        a.start(owner);
+        assert(a.ownsJob()&&a.windows.get("private",false).id=="private");
     }
     vector<string> flags;assert(!fitFlags("-ngl abc",flags));
     flags.clear();assert(!fitFlags("-ngl 2 -ngl 3",flags));

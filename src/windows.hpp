@@ -45,7 +45,7 @@ struct WindowManager {
     };
     vector<Session> sessions;
     unsigned long sequence=0;
-    string socketDir,socketPath,tmux,terminal;
+    string socketDir,socketPath,tmux,terminal,currentFolder;
 
     /// Resolve an exact, executable path before showing it for human approval.
     static string executable(const string& name){
@@ -280,9 +280,9 @@ os.execv(argv[0], argv)
         cmd.insert(cmd.end(),args.begin(),args.end());return invoke(cmd,cancellable);
     }
 
-    /// Resolve a Carry-owned ID; unknown or closed sessions cannot receive actions.
+    /// Resolve only sessions belonging to the currently selected project.
     Session& get(const string& id,bool open=true){
-        for(auto& s:sessions)if(s.id==id){if(open&&s.closed)throw runtime_error("Window already closed.");return s;}
+        for(auto& s:sessions)if(s.folder==currentFolder&&s.id==id){if(open&&s.closed)throw runtime_error("Window already closed.");return s;}
         throw runtime_error("Unknown window ID.");
     }
 
@@ -387,9 +387,9 @@ os.execv(argv[0], argv)
         return info+(dead==0?"Program running.":dead==1?"Program exited (code "+to_string(code)+").":"Pane state unknown.");
     }
 
-    /// Enumerate only Carry-owned session IDs; no screen contents or global desktop discovery.
+    /// List only windows owned by this session in the selected project.
     string list(){
-        string out;for(auto& s:sessions)out+=s.id+" | "+s.mode+" | "+s.program+(s.closed?" | closed":"")+"\n";
+        string out;for(auto& s:sessions)if(s.folder==currentFolder)out+=s.id+" | "+s.mode+" | "+s.program+(s.closed?" | closed":"")+"\n";
         return out.empty()?"No managed windows.":out;
     }
 

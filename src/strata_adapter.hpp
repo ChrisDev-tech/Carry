@@ -69,10 +69,10 @@ struct StrataPlan {
         }
     }
 
-    /// Build the installed launcher's private ready-file protocol without passing secrets in argv.
+    /// Keep the trial launcher's log in the portable logs directory and the ordinary profile in place.
     vector<string> command(const fs::path& ready,const fs::path& model,const string& id)const{
         return {(trial?nemochonkScript:strataScript).string(),"--carry",ready.string(),
-                model.string(),profileRoot.string(),id};
+                model.string(),(trial?logsRoot:profileRoot).string(),id};
     }
 
     /// Apply only this child profile's settings, including the SM75 chunked-prefill workaround.

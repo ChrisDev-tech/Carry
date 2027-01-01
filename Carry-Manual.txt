@@ -43,6 +43,10 @@ text-only answer and ignores any further actions in that response.
 Refused actions stay blocked. Use Steer or Ctrl-C
 to redirect or stop.
 The /resume command shows a checkpoint and never restarts actions by itself.
+You and the model read job output independently. /jobs follow starts with the
+available output. Ctrl-C stops following and leaves the job running. Up to
+12,000 bytes are kept in memory per job. For longer output, Carry shows the
+first 2,000 and last 10,000 bytes with the omitted count in between.
 Waiting on a supervised job has its own budget. Loop guards, permissions,
 context limits and hardware reserves still apply.
 
@@ -66,7 +70,7 @@ are retained separately; R Last settings restores them for the selected route.
   K  Compaction    Trim older history when context is tight
   E  Engine        Open engine list; select independently of the GGUF
   X  Verify changes  Check saved results, default OFF. Enter saves the choice.
-  Y  Decisions     Pause for choices. Downloads always require approval.
+  Y  Decisions     Ask once about different outcomes. Approvals are separate.
   N  CPU Threads   Auto on every launch. Press N, type a count and press Enter.
   O  Output        0 = AUTO; manual ceiling 16,000–200,000 tokens
   U  Check updates Explicit upstream check, default NO
@@ -135,8 +139,9 @@ CHAT AND TOOLS
   /work request      Work within the selected project
   /build request     Build and test
   /online request    Read web pages directly. Confirm each file download.
-  /decision on|off   Important decisions on/off
-  /consult on|off    Intermediate consultation
+  /decision on|off   Ask about different outcomes or choose independently
+  /consult on|off    Alias for /decision on|off
+  /status            Show project, model, active permissions and logs
   /map [path]        Show or choose the working directory
   /model [path]      Model/settings menu or local GGUF
   /thinking on|off   Reasoning toggle
@@ -144,7 +149,8 @@ CHAT AND TOOLS
   /vision on|off     Enable optional local Vision
   /projector PATH    Select matching projector for the current GGUF
   /image "PATH" question  Analyze a local PNG/JPEG
-  /jobs              Show supervised background job status
+  /jobs              Show supervised job status and its latest output
+  /jobs follow       Follow output until exit. Ctrl-C returns to chat.
   /tty command       Foreground human terminal for interactive OS prompts/sudo
   /tty-window command Separate green human-only terminal (desktop + tmux)
   /windows           List managed external program windows
@@ -153,9 +159,39 @@ CHAT AND TOOLS
   /engine [ID]       Show or select an engine
   /engines           List engine packages/candidates
   /import-engine FOLDER  Import a trusted adapter without activating it
-  /resume            Show prior task status; no automatic replay
+  /project on|off    Enable or pause memory for the selected folder
+  /project note TEXT Replace your last note (one line, up to 2000 bytes)
+  /project forget    Delete this project's note, status and log after confirmation
+  /audit             Show recent actions for the selected project
+  /resume            Preview status and note. J shares once, Enter keeps it private
   /new               Clear the conversation
   /exit              Exit Carry
+
+PROJECTS AND LOGS
+/map starts a clean conversation. Only the original project can access
+its job output and managed windows, including by ID. One background job
+can run per Carry process. Switch back to see its output. This limits
+Carry tools, not the operating system permissions of a shell.
+Memory starts OFF. Use /project on before a task. Carry stores the last
+task status, job result and your note under TempFiles Carry/projects.
+The full project path must match. A moved folder or another folder with
+the same name starts empty. Copying only the AppImage to an empty folder
+leaves prior memory and logs behind. Copying TempFiles Carry includes them.
+With /project off the saved data stays in place and updates stop.
+
+With /resume you can share the displayed summary with the next question.
+It does not authorize actions. /new, changing models or changing folders
+clears a pending summary. An older last-task.json is separate and can
+only be previewed in the matching folder. Nothing is restarted.
+The per-project audit records time, action type, permission and outcome,
+without command lines, notes, conversations, terminal output or individual
+steps within a script. It retains up to 500 events. Opening an enabled
+project removes events older than 30 days.
+
+Use /status for the log location. Carry writes its runtime logs under
+TempFiles Carry/logs beside the AppImage, even with separate settings.
+Remove logs with Carry closed. Deleting a CPU qualification log requires
+qualifying that engine again. Old receipts retain their original location.
 
 TOOL RESULTS
 Carry checks a proposed tool call before running it. A cancelled or filtered
@@ -200,8 +236,12 @@ search_text searches for literal text on one line in files up to 1 MiB.
 A partial search reports skipped entries and limits. Whole-file reads and
 edits still allow at most 12,000 bytes. An invalid plan leaves the previous
 plan intact. Each plan accepts 1 to 12 steps of up to 300 bytes each.
-Use /decision on or /decision off. The old /yolo command changes nothing.
-Explicit decisions settings override migrated yolo preferences.
+Y in Settings, /decision on|off and /consult on|off share one setting.
+With Decisions ON the model should ask once when two outcomes differ.
+It chooses the method itself for the same result. OFF disables the choice
+tool. [Approval] still asks for permission separately in either mode.
+An old consult setting takes precedence over decisions, then legacy yolo.
+Saving writes only decisions. The retired /yolo command changes nothing.
 
 ONLINE DOWNLOADS
 Use /online with a terminal-requested URL/file and a new relative project

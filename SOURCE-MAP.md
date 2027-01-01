@@ -22,29 +22,30 @@ Carry-benchmark.py
   ├─ locate (L119; contract L120)
   ├─ pick_image (L138; contract L139)
   ├─ prepare_image (L151; contract L152)
-  ├─ local_runtime (L184; contract L185)
-  ├─ main (L194; contract L195)
-  ├─ benchmark (L224; contract L225)
-  └─ cli (L313; contract L314)
+  ├─ local_runtime (L183; contract L184)
+  ├─ main (L193; contract L194)
+  ├─ benchmark (L223; contract L224)
+  └─ cli (L319; contract L320)
 engines/benchmark.py
   └─ (module entry) (L6; contract L6)
 engines/check.py
   ├─ upstream_commit (L15; contract L16)
   └─ check_upstreams (L28; contract L29)
 engines/update.py
-  ├─ digest (L22; contract L23)
-  ├─ atomic (L28; contract L29)
-  ├─ run (L35; contract L36)
-  ├─ source_pin (L40; contract L41)
-  ├─ pack (L45; contract L46)
-  ├─ checked (L73; contract L74)
-  ├─ stage (L87; contract L88)
-  ├─ stage_strata (L106; contract L107)
-  ├─ qualify (L135; contract L136)
-  ├─ activate (L152; contract L153)
-  ├─ rollback (L162; contract L163)
-  ├─ default_pack (L167; contract L168)
-  └─ main (L178; contract L179)
+  ├─ digest (L23; contract L24)
+  ├─ atomic (L29; contract L30)
+  ├─ run (L36; contract L37)
+  ├─ source_pin (L41; contract L42)
+  ├─ pack (L46; contract L47)
+  ├─ checked (L74; contract L75)
+  ├─ stage (L88; contract L89)
+  ├─ stage_strata (L107; contract L108)
+  ├─ qualification_log (L136; contract L137)
+  ├─ qualify (L147; contract L148)
+  ├─ activate (L165; contract L166)
+  ├─ rollback (L175; contract L176)
+  ├─ default_pack (L180; contract L181)
+  └─ main (L191; contract L192)
 native/apply_server_patch.py
   └─ apply_governor (L16; contract L17)
 native/engine.cpp
@@ -139,32 +140,37 @@ src/actions.hpp
   ├─ downloadData (L270; contract L269)
   └─ downloadToFd (L287; contract L285)
 src/agent.hpp
-  ├─ Handle::Handle (L39; contract L38)
-  ├─ Handle::~Handle (L42; contract L41)
-  ├─ Agent::describePlan (L53; contract L52)
-  ├─ Agent::pendingJobStatus (L60; contract L59)
-  ├─ Agent::begin (L68; contract L66)
-  ├─ Agent::~Agent (L71; contract L70)
-  ├─ Agent::start (L74; contract L72)
-  ├─ Agent::valid (L84; contract L82)
-  ├─ Agent::readText (L89; contract L87)
-  ├─ Agent::search (L110; contract L108)
-  ├─ Agent::TextSearch::scan (L136; contract L135)
-  ├─ Agent::TextSearch::walk (L155; contract L154)
-  ├─ Agent::TextSearch::result (L186; contract L185)
-  ├─ Agent::routineInspection (L199; contract L197)
-  ├─ Agent::routineBuild (L204; contract L202)
-  ├─ Agent::directSudo (L206; contract L205)
-  ├─ Agent::Tool::allowed (L214; contract L213)
-  ├─ Agent::tools (L225; contract L224)
-  ├─ Agent::visibleForTask (L269; contract L268)
-  ├─ Agent::focusFor (L275; contract L274)
-  ├─ Agent::advertised (L297; contract L296)
-  ├─ Agent::findProgram (L309; contract L308)
-  ├─ Agent::choose (L344; contract L342)
-  ├─ Agent::statusName (L358; contract L357)
-  ├─ Agent::textList (L371; contract L370)
-  └─ Agent::run (L393; contract L385)
+  ├─ Handle::Handle (L46; contract L45)
+  ├─ Handle::~Handle (L49; contract L48)
+  ├─ Agent::ownsJob (L60; contract L59)
+  ├─ Agent::describePlan (L65; contract L64)
+  ├─ Agent::pendingJobStatus (L72; contract L71)
+  ├─ Agent::begin (L80; contract L78)
+  ├─ Agent::~Agent (L89; contract L88)
+  ├─ Agent::start (L92; contract L90)
+  ├─ Agent::valid (L106; contract L104)
+  ├─ Agent::readText (L111; contract L109)
+  ├─ Agent::search (L132; contract L130)
+  ├─ Agent::TextSearch::scan (L158; contract L157)
+  ├─ Agent::TextSearch::walk (L177; contract L176)
+  ├─ Agent::TextSearch::result (L208; contract L207)
+  ├─ Agent::routineInspection (L221; contract L219)
+  ├─ Agent::routineBuild (L226; contract L224)
+  ├─ Agent::directSudo (L228; contract L227)
+  ├─ Agent::Tool::allowed (L236; contract L235)
+  ├─ Agent::tools (L247; contract L246)
+  ├─ Agent::visibleForTask (L291; contract L290)
+  ├─ Agent::writesEnabled (L297; contract L296)
+  ├─ Agent::accessLabel (L299; contract L298)
+  ├─ Agent::focusFor (L311; contract L310)
+  ├─ Agent::advertised (L333; contract L332)
+  ├─ Agent::findProgram (L345; contract L344)
+  ├─ Agent::choose (L379; contract L378)
+  ├─ Agent::statusName (L393; contract L392)
+  ├─ Agent::logTool (L406; contract L405)
+  ├─ Agent::trackJob (L422; contract L421)
+  ├─ Agent::textList (L438; contract L437)
+  └─ Agent::run (L460; contract L452)
 src/cache.hpp
   └─ cacheMenu (L10; contract L8)
 src/compact.hpp
@@ -184,13 +190,14 @@ src/context.hpp
   ├─ windows (L140; contract L137)
   └─ visionWindows (L158; contract L157)
 src/conversation.hpp
-  ├─ answerBudget (L15; contract L13)
-  ├─ promptReserve (L22; contract L19)
-  ├─ saveCheckpoint (L49; contract L47)
-  ├─ taskPolicy (L56; contract L55)
-  ├─ ask (L85; contract L81)
-  ├─ discuss (L292; contract L291)
-  └─ submitTurn (L318; contract L317)
+  ├─ answerBudget (L16; contract L14)
+  ├─ promptReserve (L23; contract L20)
+  ├─ saveCheckpoint (L50; contract L48)
+  ├─ recordTask (L57; contract L56)
+  ├─ taskPolicy (L68; contract L67)
+  ├─ ask (L97; contract L93)
+  ├─ discuss (L311; contract L310)
+  └─ submitTurn (L337; contract L336)
 src/engine_catalog.hpp
   ├─ validEngineId (L38; contract L37)
   ├─ validEngineChoice (L42; contract L41)
@@ -228,11 +235,11 @@ src/engine_memory.hpp
   └─ noteEngineSuccess (L176; contract L174)
 src/engine_route.hpp
   ├─ qualifiedNative (L17; contract L14)
-  ├─ loadLocal (L46; contract L43)
-  ├─ connectDefaultModel (L161; contract L158)
-  ├─ selectModelRoute (L218; contract L216)
-  ├─ connectModel (L239; contract L238)
-  └─ recoverEngine (L253; contract L252)
+  ├─ loadLocal (L48; contract L45)
+  ├─ connectDefaultModel (L163; contract L160)
+  ├─ selectModelRoute (L220; contract L218)
+  ├─ connectModel (L241; contract L240)
+  └─ recoverEngine (L255; contract L254)
 src/hardware.hpp
   ├─ firstLine (L27; contract L26)
   ├─ numberAt (L35; contract L33)
@@ -249,16 +256,20 @@ src/hardware.hpp
   ├─ smallCudaDevice (L280; contract L279)
   └─ detectGPU (L294; contract L291)
 src/jobs.hpp
-  ├─ JobManager::finish (L25; contract L23)
-  ├─ JobManager::active (L28; contract L26)
-  ├─ JobManager::start (L31; contract L29)
-  ├─ JobManager::pending (L41; contract L40)
-  ├─ JobManager::outputBytes (L43; contract L42)
-  ├─ JobManager::resetWait (L45; contract L44)
-  ├─ JobManager::waitStatus (L48; contract L46)
-  ├─ JobManager::check (L80; contract L78)
-  ├─ JobManager::cancel (L83; contract L81)
-  └─ JobManager::~JobManager (L86; contract L84)
+  ├─ JobOutput::append (L31; contract L30)
+  ├─ JobOutput::since (L44; contract L43)
+  ├─ JobManager::finish (L69; contract L68)
+  ├─ JobManager::active (L77; contract L75)
+  ├─ JobManager::start (L80; contract L78)
+  ├─ JobManager::pending (L107; contract L106)
+  ├─ JobManager::outputBytes (L109; contract L108)
+  ├─ JobManager::readNew (L111; contract L110)
+  ├─ JobManager::resetWait (L118; contract L117)
+  ├─ JobManager::waitStatus (L121; contract L119)
+  ├─ JobManager::check (L151; contract L150)
+  ├─ JobManager::follow (L159; contract L158)
+  ├─ JobManager::cancel (L176; contract L174)
+  └─ JobManager::~JobManager (L188; contract L186)
 src/main.cpp
   ├─ own (L44; contract L42)
   ├─ collect (L56; contract L55)
@@ -273,14 +284,14 @@ src/main.cpp
   ├─ verifyCustomIdentity (L215; contract L214)
   ├─ verifyCustomAuth (L225; contract L224)
   ├─ analyzeImage (L244; contract L243)
-  ├─ prompt (L277; contract L276)
-  ├─ pastedModel (L296; contract L295)
-  ├─ makerRequest (L305; contract L304)
-  ├─ showMaker (L313; contract L312)
-  ├─ importFactoryCandidate (L318; contract L317)
-  ├─ help (L336; contract L335)
-  ├─ configureToolPath (L364; contract L363)
-  └─ main (L376; contract L374)
+  ├─ prompt (L278; contract L277)
+  ├─ pastedModel (L297; contract L296)
+  ├─ makerRequest (L306; contract L305)
+  ├─ showMaker (L314; contract L313)
+  ├─ importFactoryCandidate (L319; contract L318)
+  ├─ help (L337; contract L336)
+  ├─ configureToolPath (L368; contract L367)
+  └─ main (L379; contract L378)
 src/maintenance.hpp
   ├─ staleEntry (L15; contract L14)
   ├─ maintenanceDirectory (L23; contract L22)
@@ -288,7 +299,7 @@ src/maintenance.hpp
   ├─ cleanTokenizer (L48; contract L47)
   ├─ expiredReady (L70; contract L69)
   ├─ cleanupTemporary (L89; contract L88)
-  └─ doctor (L107; contract L106)
+  └─ doctor (L111; contract L110)
 src/memory_limit.hpp
   ├─ MemoryLimit::MemoryLimit (L15; contract L14)
   ├─ MemoryLimit::scoped (L44; contract L43)
@@ -306,14 +317,17 @@ src/menu.hpp
   ├─ pickEngine (L110; contract L109)
   └─ menu (L176; contract L174)
 src/paths.hpp
-  ├─ portableAppRoot (L18; contract L17)
-  ├─ cpuOnlyEdition (L26; contract L25)
-  ├─ portableTempRoot (L35; contract L34)
-  ├─ defaultDataRoot (L41; contract L40)
-  ├─ dataRoot (L46; contract L45)
-  ├─ ensureDataRoot (L54; contract L53)
-  ├─ enginePackRoot (L69; contract L68)
-  └─ engineReadRoots (L73; contract L72)
+  ├─ portableAppRoot (L21; contract L20)
+  ├─ cpuOnlyEdition (L29; contract L28)
+  ├─ portableTempRoot (L38; contract L37)
+  ├─ defaultDataRoot (L44; contract L43)
+  ├─ dataRoot (L49; contract L48)
+  ├─ activityRoot (L57; contract L56)
+  ├─ privateDirectory (L63; contract L62)
+  ├─ ensureLogs (L69; contract L68)
+  ├─ ensureDataRoot (L74; contract L73)
+  ├─ enginePackRoot (L84; contract L83)
+  └─ engineReadRoots (L88; contract L87)
 src/picker.hpp
   ├─ promptPath (L8; contract L6)
   └─ pick (L38; contract L36)
@@ -355,6 +369,26 @@ src/progress.hpp
   ├─ ToolProgress::failedRepeat (L60; contract L59)
   ├─ ToolProgress::allows (L62; contract L61)
   └─ ToolProgress::record (L68; contract L67)
+src/project.hpp
+  ├─ ProjectStore::indexFor (L35; contract L34)
+  ├─ ProjectStore::readFile (L42; contract L41)
+  ├─ ProjectStore::publish (L58; contract L57)
+  ├─ ProjectStore::ProjectStore (L75; contract L74)
+  ├─ ProjectStore::value (L94; contract L93)
+  ├─ ProjectStore::put (L98; contract L97)
+  ├─ ProjectStore::save (L102; contract L101)
+  ├─ ProjectStore::stamp (L109; contract L108)
+  ├─ ProjectStore::audit (L114; contract L113)
+  ├─ ProjectStore::refresh (L135; contract L134)
+  ├─ ProjectStore::status (L150; contract L149)
+  ├─ ProjectStore::summary (L156; contract L155)
+  ├─ ProjectStore::forget (L165; contract L164)
+  ├─ withProject (L178; contract L176)
+  ├─ legacyCheckpoint (L186; contract L185)
+  ├─ projectConfirm (L195; contract L194)
+  ├─ resumeProject (L204; contract L203)
+  ├─ projectCommand (L228; contract L227)
+  └─ logTerminalAction (L270; contract L269)
 src/server.hpp
   ├─ Usage::read (L28; contract L26)
   ├─ fitFlags (L57; contract L55)
@@ -364,10 +398,10 @@ src/server.hpp
   ├─ Plan::withExpertCache (L209; contract L206)
   ├─ Server::rejectCpuRefit (L255; contract L254)
   ├─ Server::rejectExpertCache (L257; contract L256)
-  ├─ Server::expertCacheReady (L263; contract L261)
-  ├─ Server::newKey (L276; contract L275)
-  ├─ Server::release (L286; contract L284)
-  ├─ Server::startStrata (L301; contract L300)
+  ├─ Server::expertCacheReady (L262; contract L261)
+  ├─ Server::newKey (L275; contract L274)
+  ├─ Server::release (L285; contract L283)
+  ├─ Server::startStrata (L300; contract L299)
   ├─ Server::~Server (L371; contract L370)
   ├─ Server::stop (L374; contract L372)
   ├─ Server::running (L394; contract L392)
@@ -449,17 +483,18 @@ src/tuning.hpp
   ├─ fittedOutput (L18; contract L12)
   ├─ parseOutput (L25; contract L24)
   ├─ Tuning::automatic (L41; contract L39)
-  ├─ Tuning::read (L44; contract L42)
-  ├─ Tuning::write (L66; contract L64)
-  └─ Tuning::temperature (L70; contract L69)
+  ├─ Tuning::read (L43; contract L42)
+  ├─ Tuning::write (L64; contract L63)
+  └─ Tuning::temperature (L68; contract L67)
 src/turn.hpp
-  ├─ setStepLimit (L17; contract L16)
-  ├─ TurnControl (L25; contract L24)
-  ├─ TurnControl::record (L30; contract L29)
-  ├─ TurnControl::TurnControl (L41; contract L40)
-  ├─ TurnControl::collect (L46; contract L45)
-  ├─ TurnControl::watch (L60; contract L59)
-  └─ TurnControl::compact (L63; contract L62)
+  ├─ setStepLimit (L18; contract L17)
+  ├─ TurnControl (L26; contract L25)
+  ├─ TurnControl::record (L31; contract L30)
+  ├─ TurnControl::TurnControl (L42; contract L41)
+  ├─ TurnControl::collect (L47; contract L46)
+  ├─ TurnControl::watch (L61; contract L60)
+  ├─ TurnControl::removeHandover (L64; contract L63)
+  └─ TurnControl::compact (L75; contract L74)
 src/vision.hpp
   ├─ visionProjectorPath (L24; contract L23)
   ├─ configuredProjector (L39; contract L38)
@@ -525,34 +560,34 @@ tools/source-map.py
 
 Select a tool for its schema. Line links show name checks in `Agent::run`, including permission checks.
 
-- [`apply_patch`](<src/agent.hpp#L243>) — [L631](<src/agent.hpp#L631>)
-- [`decision`](<src/agent.hpp#L250>) — [L417](<src/agent.hpp#L417>) · [L505](<src/agent.hpp#L505>)
-- [`download_file`](<src/agent.hpp#L249>) — [L419](<src/agent.hpp#L419>) · [L580](<src/agent.hpp#L580>)
-- [`fetch_url`](<src/agent.hpp#L248>) — [L542](<src/agent.hpp#L542>)
-- [`find_files`](<src/agent.hpp#L244>) — [L555](<src/agent.hpp#L555>)
-- [`find_program`](<src/agent.hpp#L252>) — [L537](<src/agent.hpp#L537>)
-- [`inspect_file`](<src/agent.hpp#L242>) — [L624](<src/agent.hpp#L624>)
-- [`job_cancel`](<src/agent.hpp#L233>) — [L458](<src/agent.hpp#L458>)
-- [`job_start`](<src/agent.hpp#L231>) — [L448](<src/agent.hpp#L448>)
-- [`job_status`](<src/agent.hpp#L232>) — [L443](<src/agent.hpp#L443>)
-- [`list_functions`](<src/agent.hpp#L254>) — [L561](<src/agent.hpp#L561>)
-- [`plan_status`](<src/agent.hpp#L229>) — [L433](<src/agent.hpp#L433>)
-- [`plan_step`](<src/agent.hpp#L230>) — [L434](<src/agent.hpp#L434>)
-- [`plan_task`](<src/agent.hpp#L228>) — [L422](<src/agent.hpp#L422>)
-- [`read_function`](<src/agent.hpp#L255>) — [L561](<src/agent.hpp#L561>)
-- [`read_lines`](<src/agent.hpp#L253>) — [L561](<src/agent.hpp#L561>)
-- [`read_text`](<src/agent.hpp#L245>) — [L623](<src/agent.hpp#L623>)
-- [`search_text`](<src/agent.hpp#L241>) — [L547](<src/agent.hpp#L547>)
-- [`shell`](<src/agent.hpp#L246>) — [L517](<src/agent.hpp#L517>)
-- [`tty`](<src/agent.hpp#L247>) — [L517](<src/agent.hpp#L517>) · [L521](<src/agent.hpp#L521>)
-- [`window_action`](<src/agent.hpp#L239>) — [L478](<src/agent.hpp#L478>) · [L495](<src/agent.hpp#L495>)
-- [`window_capture`](<src/agent.hpp#L237>) — [L478](<src/agent.hpp#L478>) · [L482](<src/agent.hpp#L482>)
-- [`window_close`](<src/agent.hpp#L240>) — [L478](<src/agent.hpp#L478>)
-- [`window_list`](<src/agent.hpp#L235>) — [L461](<src/agent.hpp#L461>)
-- [`window_send`](<src/agent.hpp#L238>) — [L478](<src/agent.hpp#L478>) · [L487](<src/agent.hpp#L487>)
-- [`window_start`](<src/agent.hpp#L234>) — [L463](<src/agent.hpp#L463>)
-- [`window_status`](<src/agent.hpp#L236>) — [L462](<src/agent.hpp#L462>)
-- [`write_text`](<src/agent.hpp#L251>) — [L625](<src/agent.hpp#L625>)
+- [`apply_patch`](<src/agent.hpp#L265>) — [L711](<src/agent.hpp#L711>)
+- [`decision`](<src/agent.hpp#L272>) — [L486](<src/agent.hpp#L486>) · [L579](<src/agent.hpp#L579>)
+- [`download_file`](<src/agent.hpp#L271>) — [L488](<src/agent.hpp#L488>) · [L660](<src/agent.hpp#L660>)
+- [`fetch_url`](<src/agent.hpp#L270>) — [L622](<src/agent.hpp#L622>)
+- [`find_files`](<src/agent.hpp#L266>) — [L635](<src/agent.hpp#L635>)
+- [`find_program`](<src/agent.hpp#L274>) — [L617](<src/agent.hpp#L617>)
+- [`inspect_file`](<src/agent.hpp#L264>) — [L704](<src/agent.hpp#L704>)
+- [`job_cancel`](<src/agent.hpp#L255>) — [L512](<src/agent.hpp#L512>) · [L532](<src/agent.hpp#L532>)
+- [`job_start`](<src/agent.hpp#L253>) — [L519](<src/agent.hpp#L519>)
+- [`job_status`](<src/agent.hpp#L254>) — [L512](<src/agent.hpp#L512>) · [L514](<src/agent.hpp#L514>)
+- [`list_functions`](<src/agent.hpp#L276>) — [L641](<src/agent.hpp#L641>)
+- [`plan_status`](<src/agent.hpp#L251>) — [L502](<src/agent.hpp#L502>)
+- [`plan_step`](<src/agent.hpp#L252>) — [L503](<src/agent.hpp#L503>)
+- [`plan_task`](<src/agent.hpp#L250>) — [L491](<src/agent.hpp#L491>)
+- [`read_function`](<src/agent.hpp#L277>) — [L641](<src/agent.hpp#L641>)
+- [`read_lines`](<src/agent.hpp#L275>) — [L641](<src/agent.hpp#L641>)
+- [`read_text`](<src/agent.hpp#L267>) — [L703](<src/agent.hpp#L703>)
+- [`search_text`](<src/agent.hpp#L263>) — [L627](<src/agent.hpp#L627>)
+- [`shell`](<src/agent.hpp#L268>) — [L597](<src/agent.hpp#L597>)
+- [`tty`](<src/agent.hpp#L269>) — [L597](<src/agent.hpp#L597>) · [L601](<src/agent.hpp#L601>)
+- [`window_action`](<src/agent.hpp#L261>) — [L552](<src/agent.hpp#L552>) · [L569](<src/agent.hpp#L569>)
+- [`window_capture`](<src/agent.hpp#L259>) — [L552](<src/agent.hpp#L552>) · [L556](<src/agent.hpp#L556>)
+- [`window_close`](<src/agent.hpp#L262>) — [L552](<src/agent.hpp#L552>)
+- [`window_list`](<src/agent.hpp#L257>) — [L535](<src/agent.hpp#L535>)
+- [`window_send`](<src/agent.hpp#L260>) — [L552](<src/agent.hpp#L552>) · [L561](<src/agent.hpp#L561>)
+- [`window_start`](<src/agent.hpp#L256>) — [L537](<src/agent.hpp#L537>)
+- [`window_status`](<src/agent.hpp#L258>) — [L536](<src/agent.hpp#L536>)
+- [`write_text`](<src/agent.hpp#L273>) — [L705](<src/agent.hpp#L705>)
 
 ## Contract quick reference
 
@@ -573,11 +608,11 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 - [`sample`](<Carry-benchmark.py#L106>) ([contract L107](<Carry-benchmark.py#L107>)) — Track host-wide RAM/VRAM usage and temperature; no process-specific claim.
 - [`locate`](<Carry-benchmark.py#L119>) ([contract L120](<Carry-benchmark.py#L120>)) — Select the reference GGUF; never silently choose another quant.
 - [`pick_image`](<Carry-benchmark.py#L138>) ([contract L139](<Carry-benchmark.py#L139>)) — Prefer an explicit path, then the published image, then the newest matching candidate.
-- [`prepare_image`](<Carry-benchmark.py#L151>) ([contract L152](<Carry-benchmark.py#L152>)) — Verify local release SHA, extract that exact image privately, and check its edition.
-- [`local_runtime`](<Carry-benchmark.py#L184>) ([contract L185](<Carry-benchmark.py#L185>)) — Use the local runtime or a single unambiguous extracted AppDir.
-- [`main`](<Carry-benchmark.py#L194>) ([contract L195](<Carry-benchmark.py#L195>)) — Choose one verified image or explicit runtime, and dispose of private extraction afterwards.
-- [`benchmark`](<Carry-benchmark.py#L224>) ([contract L225](<Carry-benchmark.py#L225>)) — Measure the existing 8192-token workload using the selected runtime.
-- [`cli`](<Carry-benchmark.py#L313>) ([contract L314](<Carry-benchmark.py#L314>)) — Use the selected entry point's default runtime and concise command-line errors.
+- [`prepare_image`](<Carry-benchmark.py#L151>) ([contract L152](<Carry-benchmark.py#L152>)) — Verify the local release and extract it without a separate host-side log.
+- [`local_runtime`](<Carry-benchmark.py#L183>) ([contract L184](<Carry-benchmark.py#L184>)) — Use the local runtime or a single unambiguous extracted AppDir.
+- [`main`](<Carry-benchmark.py#L193>) ([contract L194](<Carry-benchmark.py#L194>)) — Choose one verified image or explicit runtime, and dispose of private extraction afterwards.
+- [`benchmark`](<Carry-benchmark.py#L223>) ([contract L224](<Carry-benchmark.py#L224>)) — Measure the existing workload, separating portable logs from permanent benchmark results.
+- [`cli`](<Carry-benchmark.py#L319>) ([contract L320](<Carry-benchmark.py#L320>)) — Use the selected entry point's default runtime and concise command-line errors.
 
 ### [engines/benchmark.py](<engines/benchmark.py>)
 
@@ -590,19 +625,20 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 
 ### [engines/update.py](<engines/update.py>)
 
-- [`digest`](<engines/update.py#L22>) ([contract L23](<engines/update.py#L23>)) — Return the SHA-256 hex digest of a local file, reading in 1 MiB blocks.
-- [`atomic`](<engines/update.py#L28>) ([contract L29](<engines/update.py#L29>)) — Serialize JSON to a temporary file in the same directory, flush and fsync, then atomically replace the target. Creates the parent if necessary.
-- [`run`](<engines/update.py#L35>) ([contract L36](<engines/update.py#L36>)) — Run the exact supplied argument vector without a shell; raise subprocess.CalledProcessError on unsuccessful exit.
-- [`source_pin`](<engines/update.py#L40>) ([contract L41](<engines/update.py#L41>)) — Return the pinned llama.cpp revision and archive verification metadata from the local upstream manifest.
-- [`pack`](<engines/update.py#L45>) ([contract L46](<engines/update.py#L46>)) — Compile the Carry CPU entry points against the staged llama build and publish a new versioned candidate with payload hashes. No activation; candidate ID…
-- [`checked`](<engines/update.py#L73>) ([contract L74](<engines/update.py#L74>)) — Validate candidate ID, manifest hashes, contained paths and binary inventory. Return (candidate path, manifest), or raise on a mismatch. A matching manifest…
-- [`stage`](<engines/update.py#L87>) ([contract L88](<engines/update.py#L88>)) — Verify a terminal-supplied local llama archive against full revision and SHA-256, safely extract, apply the exact decode-anchor patch, build and pack a CPU…
-- [`stage_strata`](<engines/update.py#L106>) ([contract L107](<engines/update.py#L107>)) — Verify a local Strata/NemoChonk archive; build with explicit local CUDA SDK and compute capability, then stage a versioned candidate. No automatic…
-- [`qualify`](<engines/update.py#L135>) ([contract L136](<engines/update.py#L136>)) — Run the direct CPU generation test for an exact local GGUF, requested context/output and thread count. output=0 uses context minus 4096. Write receipt only…
-- [`activate`](<engines/update.py#L152>) ([contract L153](<engines/update.py#L153>)) — Verify CPU candidate and passing receipt, save previous pointer, then atomically select candidate. Runtime still checks applicability to current…
-- [`rollback`](<engines/update.py#L162>) ([contract L163](<engines/update.py#L163>)) — Restore previous active pointer if present, or select no candidate. Preserve all engine files and receipts.
-- [`default_pack`](<engines/update.py#L167>) ([contract L168](<engines/update.py#L168>)) — Use persistent engine storage beside the real launcher; explicit data roots remain supported.
-- [`main`](<engines/update.py#L178>) ([contract L179](<engines/update.py#L179>)) — Parse the explicit maintenance operation and arguments, normalize pack root and dispatch. No implicit check, download, stage or activation.
+- [`digest`](<engines/update.py#L23>) ([contract L24](<engines/update.py#L24>)) — Return the SHA-256 hex digest of a local file, reading in 1 MiB blocks.
+- [`atomic`](<engines/update.py#L29>) ([contract L30](<engines/update.py#L30>)) — Serialize JSON to a temporary file in the same directory, flush and fsync, then atomically replace the target. Creates the parent if necessary.
+- [`run`](<engines/update.py#L36>) ([contract L37](<engines/update.py#L37>)) — Run the exact supplied argument vector without a shell; raise subprocess.CalledProcessError on unsuccessful exit.
+- [`source_pin`](<engines/update.py#L41>) ([contract L42](<engines/update.py#L42>)) — Return the pinned llama.cpp revision and archive verification metadata from the local upstream manifest.
+- [`pack`](<engines/update.py#L46>) ([contract L47](<engines/update.py#L47>)) — Compile the Carry CPU entry points against the staged llama build and publish a new versioned candidate with payload hashes. No activation; candidate ID…
+- [`checked`](<engines/update.py#L74>) ([contract L75](<engines/update.py#L75>)) — Validate candidate ID, manifest hashes, contained paths and binary inventory. Return (candidate path, manifest), or raise on a mismatch. A matching manifest…
+- [`stage`](<engines/update.py#L88>) ([contract L89](<engines/update.py#L89>)) — Verify a terminal-supplied local llama archive against full revision and SHA-256, safely extract, apply the exact decode-anchor patch, build and pack a CPU…
+- [`stage_strata`](<engines/update.py#L107>) ([contract L108](<engines/update.py#L108>)) — Verify a local Strata/NemoChonk archive; build with explicit local CUDA SDK and compute capability, then stage a versioned candidate. No automatic…
+- [`qualification_log`](<engines/update.py#L136>) ([contract L137](<engines/update.py#L137>)) — Use the same portable log root as Carry for new qualification receipts.
+- [`qualify`](<engines/update.py#L147>) ([contract L148](<engines/update.py#L148>)) — Run the direct CPU generation test for an exact local GGUF, requested context/output and thread count. Keep the log in portable state. Write receipt only…
+- [`activate`](<engines/update.py#L165>) ([contract L166](<engines/update.py#L166>)) — Verify the CPU receipt and its portable or legacy log, then atomically select candidate. Runtime still checks applicability to current…
+- [`rollback`](<engines/update.py#L175>) ([contract L176](<engines/update.py#L176>)) — Restore previous active pointer if present, or select no candidate. Preserve all engine files and receipts.
+- [`default_pack`](<engines/update.py#L180>) ([contract L181](<engines/update.py#L181>)) — Use persistent engine storage beside the real launcher; explicit data roots remain supported.
+- [`main`](<engines/update.py#L191>) ([contract L192](<engines/update.py#L192>)) — Parse the explicit maintenance operation and arguments, normalize pack root and dispatch. No implicit check, download, stage or activation.
 
 ### [native/apply_server_patch.py](<native/apply_server_patch.py>)
 
@@ -751,32 +787,37 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 
 ### [src/agent.hpp](<src/agent.hpp>)
 
-- [`Handle::Handle`](<src/agent.hpp#L39>) ([contract L38](<src/agent.hpp#L38>)) — Take ownership of an fd (or -1); destructor closes it. Non-copyable to prevent double close.
-- [`Handle::~Handle`](<src/agent.hpp#L42>) ([contract L41](<src/agent.hpp#L41>)) — Release the owned fd once, if valid.
-- [`Agent::describePlan`](<src/agent.hpp#L53>) ([contract L52](<src/agent.hpp#L52>)) — Format the current plan and model-reported done flags. This is not independent verification.
-- [`Agent::pendingJobStatus`](<src/agent.hpp#L60>) ([contract L59](<src/agent.hpp#L59>)) — Recognize only the exact pending owned job; model text cannot grant the wait exemption.
-- [`Agent::begin`](<src/agent.hpp#L68>) ([contract L66](<src/agent.hpp#L66>)) — Initialize the scope for a new terminal-user request. Clear the plan and grant implicit scoped file edits only for work/build; never inherit approval from…
-- [`Agent::~Agent`](<src/agent.hpp#L71>) ([contract L70](<src/agent.hpp#L70>)) — Close the project root descriptor; JobManager separately owns child lifecycle.
-- [`Agent::start`](<src/agent.hpp#L74>) ([contract L72](<src/agent.hpp#L72>)) — Select the user-requested working directory and replace its open root descriptor only on success. Throws on an inaccessible directory.
-- [`Agent::valid`](<src/agent.hpp#L84>) ([contract L82](<src/agent.hpp#L82>)) — Accept one visible relative path component only. Reject hidden names, slash, control bytes and oversized components; traversal must remain descriptor-relative.
-- [`Agent::readText`](<src/agent.hpp#L89>) ([contract L87](<src/agent.hpp#L87>)) — Read one regular, non-symlink, single-link file relative to an open directory fd. Max 12,000 bytes for whole reads and edits. Searches and source views pass…
-- [`Agent::search`](<src/agent.hpp#L110>) ([contract L108](<src/agent.hpp#L108>)) — Append literal filename matches under dir to result; decrement shared visit budget and cap recursion at depth 10. Do not follow symlink directories or…
-- [`Agent::TextSearch::scan`](<src/agent.hpp#L136>) ([contract L135](<src/agent.hpp#L135>)) — Scan a bounded text buffer. Keep the hit visible even on long lines.
-- [`Agent::TextSearch::walk`](<src/agent.hpp#L155>) ([contract L154](<src/agent.hpp#L154>)) — Traverse visible project entries without following links. Charge even rejected binary reads.
-- [`Agent::TextSearch::result`](<src/agent.hpp#L186>) ([contract L185](<src/agent.hpp#L185>)) — Distinguish a complete miss from a partial search within the response budget.
-- [`Agent::routineInspection`](<src/agent.hpp#L199>) ([contract L197](<src/agent.hpp#L197>)) — Permit exactly the listed read-only shell strings without extra approval. Never broaden to substring/prefix matching or shell composition.
-- [`Agent::routineBuild`](<src/agent.hpp#L204>) ([contract L202](<src/agent.hpp#L202>)) — Recognize exact routine build/test commands. Only an explicit build scope may rely on this allowlist; make/build scripts can themselves execute code.
-- [`Agent::directSudo`](<src/agent.hpp#L206>) ([contract L205](<src/agent.hpp#L205>)) — Identify a direct sudo invocation for TTY routing, not a general shell parser.
-- [`Agent::Tool::allowed`](<src/agent.hpp#L214>) ([contract L213](<src/agent.hpp#L213>)) — Apply one shared access policy for both advertising and dispatch, denying unknown groups.
-- [`Agent::tools`](<src/agent.hpp#L225>) ([contract L224](<src/agent.hpp#L224>)) — Parse each declaration once and keep private selection metadata out of the model protocol.
-- [`Agent::visibleForTask`](<src/agent.hpp#L269>) ([contract L268](<src/agent.hpp#L268>)) — Reject unregistered names and actions outside the terminal user's task scope.
-- [`Agent::focusFor`](<src/agent.hpp#L275>) ([contract L274](<src/agent.hpp#L274>)) — Reduce schemas only on clear single-purpose questions. This never grants permissions.
-- [`Agent::advertised`](<src/agent.hpp#L297>) ([contract L296](<src/agent.hpp#L296>)) — Filter the advertised schemas, retaining local program discovery outside file-only mode.
-- [`Agent::findProgram`](<src/agent.hpp#L309>) ([contract L308](<src/agent.hpp#L308>)) — Search absolute PATH directories for executable regular files without invoking programs.
-- [`Agent::choose`](<src/agent.hpp#L344>) ([contract L342](<src/agent.hpp#L342>)) — Display an action and consequences on the human terminal; accept only the explicit affirmative input recognized here. Return a decision string; no action is…
-- [`Agent::statusName`](<src/agent.hpp#L358>) ([contract L357](<src/agent.hpp#L357>)) — Describe a status assigned by Carry, independent of tool output.
-- [`Agent::textList`](<src/agent.hpp#L371>) ([contract L370](<src/agent.hpp#L370>)) — Validate every model-supplied array item before displaying or using any of them.
-- [`Agent::run`](<src/agent.hpp#L393>) ([contract L385](<src/agent.hpp#L385>)) — Dispatch one registered action in scope and optionally check a published result. @param name Exact supported tool name. @param obj Strictly parsed model…
+- [`Handle::Handle`](<src/agent.hpp#L46>) ([contract L45](<src/agent.hpp#L45>)) — Take ownership of an fd (or -1); destructor closes it. Non-copyable to prevent double close.
+- [`Handle::~Handle`](<src/agent.hpp#L49>) ([contract L48](<src/agent.hpp#L48>)) — Release the owned fd once, if valid.
+- [`Agent::ownsJob`](<src/agent.hpp#L60>) ([contract L59](<src/agent.hpp#L59>)) — Identify the selected project's single supervised job, including its final output.
+- [`Agent::describePlan`](<src/agent.hpp#L65>) ([contract L64](<src/agent.hpp#L64>)) — Format the current plan and model-reported done flags. This is not independent verification.
+- [`Agent::pendingJobStatus`](<src/agent.hpp#L72>) ([contract L71](<src/agent.hpp#L71>)) — Grant the wait exemption only for the current project and exact pending job.
+- [`Agent::begin`](<src/agent.hpp#L80>) ([contract L78](<src/agent.hpp#L78>)) — Reset per-task choices and use the same edit permission as the status line. Grant implicit scoped file edits only for work/build; never inherit approval…
+- [`Agent::~Agent`](<src/agent.hpp#L89>) ([contract L88](<src/agent.hpp#L88>)) — Close the project root descriptor; JobManager separately owns child lifecycle.
+- [`Agent::start`](<src/agent.hpp#L92>) ([contract L90](<src/agent.hpp#L90>)) — Select the project, refresh its optional memory and reset sessions only on success. Throws on an inaccessible directory.
+- [`Agent::valid`](<src/agent.hpp#L106>) ([contract L104](<src/agent.hpp#L104>)) — Accept one visible relative path component only. Reject hidden names, slash, control bytes and oversized components; traversal must remain descriptor-relative.
+- [`Agent::readText`](<src/agent.hpp#L111>) ([contract L109](<src/agent.hpp#L109>)) — Read one regular, non-symlink, single-link file relative to an open directory fd. Max 12,000 bytes for whole reads and edits. Searches and source views pass…
+- [`Agent::search`](<src/agent.hpp#L132>) ([contract L130](<src/agent.hpp#L130>)) — Append literal filename matches under dir to result; decrement shared visit budget and cap recursion at depth 10. Do not follow symlink directories or…
+- [`Agent::TextSearch::scan`](<src/agent.hpp#L158>) ([contract L157](<src/agent.hpp#L157>)) — Scan a bounded text buffer. Keep the hit visible even on long lines.
+- [`Agent::TextSearch::walk`](<src/agent.hpp#L177>) ([contract L176](<src/agent.hpp#L176>)) — Traverse visible project entries without following links. Charge even rejected binary reads.
+- [`Agent::TextSearch::result`](<src/agent.hpp#L208>) ([contract L207](<src/agent.hpp#L207>)) — Distinguish a complete miss from a partial search within the response budget.
+- [`Agent::routineInspection`](<src/agent.hpp#L221>) ([contract L219](<src/agent.hpp#L219>)) — Permit exactly the listed read-only shell strings without extra approval. Never broaden to substring/prefix matching or shell composition.
+- [`Agent::routineBuild`](<src/agent.hpp#L226>) ([contract L224](<src/agent.hpp#L224>)) — Recognize exact routine build/test commands. Only an explicit build scope may rely on this allowlist; make/build scripts can themselves execute code.
+- [`Agent::directSudo`](<src/agent.hpp#L228>) ([contract L227](<src/agent.hpp#L227>)) — Identify a direct sudo invocation for TTY routing, not a general shell parser.
+- [`Agent::Tool::allowed`](<src/agent.hpp#L236>) ([contract L235](<src/agent.hpp#L235>)) — Apply one shared access policy for both advertising and dispatch, denying unknown groups.
+- [`Agent::tools`](<src/agent.hpp#L247>) ([contract L246](<src/agent.hpp#L246>)) — Advertise only public schemas, including the two-outcome decision contract.
+- [`Agent::visibleForTask`](<src/agent.hpp#L291>) ([contract L290](<src/agent.hpp#L290>)) — Reject unregistered names and actions outside the terminal user's task scope.
+- [`Agent::writesEnabled`](<src/agent.hpp#L297>) ([contract L296](<src/agent.hpp#L296>)) — Identify the two explicit scopes allowing project edits without an extra confirmation.
+- [`Agent::accessLabel`](<src/agent.hpp#L299>) ([contract L298](<src/agent.hpp#L298>)) — Summarize the same scope controls used for model tool dispatch.
+- [`Agent::focusFor`](<src/agent.hpp#L311>) ([contract L310](<src/agent.hpp#L310>)) — Reduce schemas only on clear single-purpose questions. This never grants permissions.
+- [`Agent::advertised`](<src/agent.hpp#L333>) ([contract L332](<src/agent.hpp#L332>)) — Filter the advertised schemas, retaining local program discovery outside file-only mode.
+- [`Agent::findProgram`](<src/agent.hpp#L345>) ([contract L344](<src/agent.hpp#L344>)) — Search absolute PATH directories for executable regular files without invoking programs.
+- [`Agent::choose`](<src/agent.hpp#L379>) ([contract L378](<src/agent.hpp#L378>)) — Label action approval separately and accept only explicit affirmative terminal input.
+- [`Agent::statusName`](<src/agent.hpp#L393>) ([contract L392](<src/agent.hpp#L392>)) — Describe a status assigned by Carry, independent of tool output.
+- [`Agent::logTool`](<src/agent.hpp#L406>) ([contract L405](<src/agent.hpp#L405>)) — Record only registered action names, local approval decisions and structured results.
+- [`Agent::trackJob`](<src/agent.hpp#L422>) ([contract L421](<src/agent.hpp#L421>)) — Store job status in its originating project, even when reaped from another folder.
+- [`Agent::textList`](<src/agent.hpp#L438>) ([contract L437](<src/agent.hpp#L437>)) — Validate every model-supplied array item before displaying or using any of them.
+- [`Agent::run`](<src/agent.hpp#L460>) ([contract L452](<src/agent.hpp#L452>)) — Dispatch project-bound actions and return structured approval and result metadata. @param name Exact supported tool name. @param obj Strictly parsed model…
 
 ### [src/cache.hpp](<src/cache.hpp>)
 
@@ -804,13 +845,14 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 
 ### [src/conversation.hpp](<src/conversation.hpp>)
 
-- [`answerBudget`](<src/conversation.hpp#L15>) ([contract L13](<src/conversation.hpp#L13>)) — Calculate current output limit from actual active window, user cap and input reserve; 0 active window denotes unmanaged API.
-- [`promptReserve`](<src/conversation.hpp#L22>) ([contract L19](<src/conversation.hpp#L19>)) — Estimate/reserve input tokens for the current request including history/tools. Use rendered prompt token count on supported managed llama endpoints, with a…
-- [`saveCheckpoint`](<src/conversation.hpp#L49>) ([contract L47](<src/conversation.hpp#L47>)) — Persist terminal task, folder and last status via private temp file; never persist tool output as instructions or replay from this record. Clean up after…
-- [`taskPolicy`](<src/conversation.hpp#L56>) ([contract L55](<src/conversation.hpp#L55>)) — Match prompt guidance to offered tools, preserving the user's authorization boundaries.
-- [`ask`](<src/conversation.hpp#L85>) ([contract L81](<src/conversation.hpp#L81>)) — Run one scoped task with its own system message. Maintain role-separated history, recalculate model ID and output budget on recovery, accept terminal…
-- [`discuss`](<src/conversation.hpp#L292>) ([contract L291](<src/conversation.hpp#L291>)) — Persist successful chat compaction and steering without enabling tools or changing checkpoints.
-- [`submitTurn`](<src/conversation.hpp#L318>) ([contract L317](<src/conversation.hpp#L317>)) — Commit history only after a successful turn. Failed requests never replay completed tools.
+- [`answerBudget`](<src/conversation.hpp#L16>) ([contract L14](<src/conversation.hpp#L14>)) — Calculate current output limit from actual active window, user cap and input reserve; 0 active window denotes unmanaged API.
+- [`promptReserve`](<src/conversation.hpp#L23>) ([contract L20](<src/conversation.hpp#L20>)) — Estimate/reserve input tokens for the current request including history/tools. Use rendered prompt token count on supported managed llama endpoints, with a…
+- [`saveCheckpoint`](<src/conversation.hpp#L50>) ([contract L48](<src/conversation.hpp#L48>)) — Persist the separate legacy recovery checkpoint. Never persist tool output as instructions or replay from this record. Clean up after failed publication.
+- [`recordTask`](<src/conversation.hpp#L57>) ([contract L56](<src/conversation.hpp#L56>)) — Record a minimal task state when opted in. Pausing also prevents legacy checkpoint updates.
+- [`taskPolicy`](<src/conversation.hpp#L68>) ([contract L67](<src/conversation.hpp#L67>)) — Ask only about distinct outcomes when the decision tool is available for this task.
+- [`ask`](<src/conversation.hpp#L97>) ([contract L93](<src/conversation.hpp#L93>)) — Run one scoped task, optionally sharing a confirmed summary for this turn only. Recalculate model ID and output budget on recovery, accept terminal updates…
+- [`discuss`](<src/conversation.hpp#L311>) ([contract L310](<src/conversation.hpp#L310>)) — Persist successful chat compaction and steering without enabling tools or changing checkpoints.
+- [`submitTurn`](<src/conversation.hpp#L337>) ([contract L336](<src/conversation.hpp#L336>)) — Commit only successful turns. Discard unused handovers on failure and record interruption.
 
 ### [src/engine_catalog.hpp](<src/engine_catalog.hpp>)
 
@@ -855,12 +897,12 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 
 ### [src/engine_route.hpp](<src/engine_route.hpp>)
 
-- [`qualifiedNative`](<src/engine_route.hpp#L17>) ([contract L14](<src/engine_route.hpp#L14>)) — Return a local CPU candidate only if its active pointer, model identity, host, receipt output/context/speed and binary/log hashes match; return empty on any…
-- [`loadLocal`](<src/engine_route.hpp#L46>) ([contract L43](<src/engine_route.hpp#L43>)) — Select and fit a local GGUF, optionally use qualified CPU candidate, start managed llama server and verify readiness. Fall back from native/MTP/GPU where…
-- [`connectDefaultModel`](<src/engine_route.hpp#L161>) ([contract L158](<src/engine_route.hpp#L158>)) — Resolve the requested engine route, launch managed backend if needed and verify identity/context. Unsupported Strata may fall back to llama.cpp; external…
-- [`selectModelRoute`](<src/engine_route.hpp#L218>) ([contract L216](<src/engine_route.hpp#L216>)) — In Auto, try a locally verified built-in route before default selection. Failed startup may fall back once; inference is never replayed here.
-- [`connectModel`](<src/engine_route.hpp#L239>) ([contract L238](<src/engine_route.hpp#L238>)) — Recheck the existing host and cgroup RAM reserve after loading an owned model and before inference.
-- [`recoverEngine`](<src/engine_route.hpp#L253>) ([contract L252](<src/engine_route.hpp#L252>)) — Recover one uncommitted request. Only Auto may switch engines for the same selected GGUF.
+- [`qualifiedNative`](<src/engine_route.hpp#L17>) ([contract L14](<src/engine_route.hpp#L14>)) — Require verified portable or legacy logs as well as a matching CPU candidate, host, receipt, output/context/speed and binary/log hashes match; return empty…
+- [`loadLocal`](<src/engine_route.hpp#L48>) ([contract L45](<src/engine_route.hpp#L45>)) — Select and fit a local GGUF, optionally use qualified CPU candidate, start managed llama server and verify readiness. Fall back from native/MTP/GPU where…
+- [`connectDefaultModel`](<src/engine_route.hpp#L163>) ([contract L160](<src/engine_route.hpp#L160>)) — Resolve the requested engine route, launch managed backend if needed and verify identity/context. Unsupported Strata may fall back to llama.cpp; external…
+- [`selectModelRoute`](<src/engine_route.hpp#L220>) ([contract L218](<src/engine_route.hpp#L218>)) — In Auto, try a locally verified built-in route before default selection. Failed startup may fall back once; inference is never replayed here.
+- [`connectModel`](<src/engine_route.hpp#L241>) ([contract L240](<src/engine_route.hpp#L240>)) — Recheck the existing host and cgroup RAM reserve after loading an owned model and before inference.
+- [`recoverEngine`](<src/engine_route.hpp#L255>) ([contract L254](<src/engine_route.hpp#L254>)) — Recover one uncommitted request. Only Auto may switch engines for the same selected GGUF.
 
 ### [src/hardware.hpp](<src/hardware.hpp>)
 
@@ -881,16 +923,20 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 
 ### [src/jobs.hpp](<src/jobs.hpp>)
 
-- [`JobManager::finish`](<src/jobs.hpp#L25>) ([contract L23](<src/jobs.hpp#L23>)) — Stop and join the reader thread and close the output fd. Does not itself terminate a live job process.
-- [`JobManager::active`](<src/jobs.hpp#L28>) ([contract L26](<src/jobs.hpp#L26>)) — Poll/reap the one child. When it terminates, record exit status, kill remaining group members and clean up its reader. Returns true only while a job is…
-- [`JobManager::start`](<src/jobs.hpp#L31>) ([contract L29](<src/jobs.hpp#L29>)) — Launch one already-authorized non-interactive Bash job under root directory fd. Returns the new random job ID/status; refuses a second live job. Reader…
-- [`JobManager::pending`](<src/jobs.hpp#L41>) ([contract L40](<src/jobs.hpp#L40>)) — Identify an owned job whose terminal status has not yet been delivered.
-- [`JobManager::outputBytes`](<src/jobs.hpp#L43>) ([contract L42](<src/jobs.hpp#L42>)) — Read captured byte count under the same lock as the bounded background reader.
-- [`JobManager::resetWait`](<src/jobs.hpp#L45>) ([contract L44](<src/jobs.hpp#L44>)) — Start a new terminal turn with a responsive first status check.
-- [`JobManager::waitStatus`](<src/jobs.hpp#L48>) ([contract L46](<src/jobs.hpp#L46>)) — Await observable progress or exit; quiet jobs get increasing waits instead of model polling. The caller's turn deadline and Ctrl-C bound the wait without…
-- [`JobManager::check`](<src/jobs.hpp#L80>) ([contract L78](<src/jobs.hpp#L78>)) — Return status plus bounded untrusted output for the exact current job ID; may reap a finished child. Refuse unknown IDs.
-- [`JobManager::cancel`](<src/jobs.hpp#L83>) ([contract L81](<src/jobs.hpp#L81>)) — Stop only the exact current job process group, reap it and return status. Human authorization belongs in Agent::run before this call.
-- [`JobManager::~JobManager`](<src/jobs.hpp#L86>) ([contract L84](<src/jobs.hpp#L84>)) — Terminate any still-supervised job and release the reader resources; never replay a previous command.
+- [`JobOutput::append`](<src/jobs.hpp#L31>) ([contract L30](<src/jobs.hpp#L30>)) — Preserve the first 2,000 and most recent 10,000 bytes, even after long bursts.
+- [`JobOutput::since`](<src/jobs.hpp#L44>) ([contract L43](<src/jobs.hpp#L43>)) — Format only unread bytes. Mark a gap at its real position, never as terminal input.
+- [`JobManager::finish`](<src/jobs.hpp#L69>) ([contract L68](<src/jobs.hpp#L68>)) — Release reader resources and report completion to the original project exactly once.
+- [`JobManager::active`](<src/jobs.hpp#L77>) ([contract L75](<src/jobs.hpp#L75>)) — Poll/reap the one child. When it terminates, record exit status, kill remaining group members and clean up its reader. Returns true only while a job is…
+- [`JobManager::start`](<src/jobs.hpp#L80>) ([contract L78](<src/jobs.hpp#L78>)) — Launch one already-authorized non-interactive Bash job under root directory fd. Returns the new random job ID/status; refuses a second live job. Keep the…
+- [`JobManager::pending`](<src/jobs.hpp#L107>) ([contract L106](<src/jobs.hpp#L106>)) — Identify an owned job whose final status has not yet reached the model.
+- [`JobManager::outputBytes`](<src/jobs.hpp#L109>) ([contract L108](<src/jobs.hpp#L108>)) — Count all bytes read, including those that no longer fit in memory.
+- [`JobManager::readNew`](<src/jobs.hpp#L111>) ([contract L110](<src/jobs.hpp#L110>)) — Read and advance one viewer's cursor atomically with respect to the reader thread.
+- [`JobManager::resetWait`](<src/jobs.hpp#L118>) ([contract L117](<src/jobs.hpp#L117>)) — Start a new terminal turn with a responsive first status check.
+- [`JobManager::waitStatus`](<src/jobs.hpp#L121>) ([contract L119](<src/jobs.hpp#L119>)) — Await new output for the model; include a bounded full snapshot on exit. The caller's turn deadline and Ctrl-C bound the wait without terminating the…
+- [`JobManager::check`](<src/jobs.hpp#L151>) ([contract L150](<src/jobs.hpp#L150>)) — Return the current bounded snapshot without advancing the model's cursor or wait state.
+- [`JobManager::follow`](<src/jobs.hpp#L159>) ([contract L158](<src/jobs.hpp#L158>)) — Follow the supervised job in the terminal until exit or Ctrl-C, leaving the job intact.
+- [`JobManager::cancel`](<src/jobs.hpp#L176>) ([contract L174](<src/jobs.hpp#L174>)) — Stop and reap the exact current job, then report cancellation to the model. Human authorization belongs in Agent::run before this call.
+- [`JobManager::~JobManager`](<src/jobs.hpp#L188>) ([contract L186](<src/jobs.hpp#L186>)) — Terminate any still-supervised job and release the reader resources; never replay a previous command.
 
 ### [src/main.cpp](<src/main.cpp>)
 
@@ -906,25 +952,25 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 - [`serverVision`](<src/main.cpp#L196>) ([contract L195](<src/main.cpp#L195>)) — Require explicit image-input capability from the actual local backend before sending image data.
 - [`verifyCustomIdentity`](<src/main.cpp#L215>) ([contract L214](<src/main.cpp#L214>)) — Confirm a custom adapter reports the exact GGUF and fitted single-slot context before inference.
 - [`verifyCustomAuth`](<src/main.cpp#L225>) ([contract L224](<src/main.cpp#L224>)) — Verify that a custom adapter refuses unauthenticated API requests over its private socket.
-- [`analyzeImage`](<src/main.cpp#L244>) ([contract L243](<src/main.cpp#L243>)) — Analyze one terminal-authorized local image; never send image data to agent tools or persist it.
-- [`prompt`](<src/main.cpp#L277>) ([contract L276](<src/main.cpp#L276>)) — Read one line from the human terminal (readline when available) or stdin; return false on EOF.
-- [`pastedModel`](<src/main.cpp#L296>) ([contract L295](<src/main.cpp#L295>)) — Detect a potentially pasted GGUF path without launching it; later validation required.
-- [`makerRequest`](<src/main.cpp#L305>) ([contract L304](<src/main.cpp#L304>)) — Match only the explicit maker question, ignoring case and optional punctuation.
-- [`showMaker`](<src/main.cpp#L313>) ([contract L312](<src/main.cpp#L312>)) — Display the creator credit locally without network, model or state changes.
-- [`importFactoryCandidate`](<src/main.cpp#L318>) ([contract L317](<src/main.cpp#L317>)) — Import an existing bundled Native candidate without activating or qualifying it.
-- [`help`](<src/main.cpp#L336>) ([contract L335](<src/main.cpp#L335>)) — Display live steering, local diagnostics, verification and task controls.
-- [`configureToolPath`](<src/main.cpp#L364>) ([contract L363](<src/main.cpp#L363>)) — Append missing system administration directories to Carry's inherited tool search path.
-- [`main`](<src/main.cpp#L376>) ([contract L374](<src/main.cpp#L374>)) — CLI entry: initialize locale/preferences, select model and working directory, handle terminal commands including optional verification and submit requests…
+- [`analyzeImage`](<src/main.cpp#L244>) ([contract L243](<src/main.cpp#L243>)) — Analyze a local image with optional untrusted context, retaining neither pixels nor summary.
+- [`prompt`](<src/main.cpp#L278>) ([contract L277](<src/main.cpp#L277>)) — Read one line from the human terminal (readline when available) or stdin; return false on EOF.
+- [`pastedModel`](<src/main.cpp#L297>) ([contract L296](<src/main.cpp#L296>)) — Detect a potentially pasted GGUF path without launching it; later validation required.
+- [`makerRequest`](<src/main.cpp#L306>) ([contract L305](<src/main.cpp#L305>)) — Match only the explicit maker question, ignoring case and optional punctuation.
+- [`showMaker`](<src/main.cpp#L314>) ([contract L313](<src/main.cpp#L313>)) — Display the creator credit locally without network, model or state changes.
+- [`importFactoryCandidate`](<src/main.cpp#L319>) ([contract L318](<src/main.cpp#L318>)) — Import an existing bundled Native candidate without activating or qualifying it.
+- [`help`](<src/main.cpp#L337>) ([contract L336](<src/main.cpp#L336>)) — List project memory controls, task commands and job views.
+- [`configureToolPath`](<src/main.cpp#L368>) ([contract L367](<src/main.cpp#L367>)) — Append missing system administration directories to Carry's inherited tool search path.
+- [`main`](<src/main.cpp#L379>) ([contract L378](<src/main.cpp#L378>)) — Handle terminal-only memory commands and discard unshared summaries with the conversation.
 
 ### [src/maintenance.hpp](<src/maintenance.hpp>)
 
 - [`staleEntry`](<src/maintenance.hpp#L15>) ([contract L14](<src/maintenance.hpp#L14>)) — Limit maintenance to old user-owned entries. Never follow links or remove a shared file.
 - [`maintenanceDirectory`](<src/maintenance.hpp#L23>) ([contract L22](<src/maintenance.hpp#L22>)) — Open a directory stream without following a final symlink. Retain ownership on failure.
 - [`staleInventory`](<src/maintenance.hpp#L31>) ([contract L30](<src/maintenance.hpp#L30>)) — Check an exact directory inventory through its open descriptor before deleting any member.
-- [`cleanTokenizer`](<src/maintenance.hpp#L48>) ([contract L47](<src/maintenance.hpp#L47>)) — Remove only an abandoned launcher scratch tree under its matching runtime's idle lock.
+- [`cleanTokenizer`](<src/maintenance.hpp#L48>) ([contract L47](<src/maintenance.hpp#L47>)) — Check the exact launcher scratch path and idle runtime lock before removing old files.
 - [`expiredReady`](<src/maintenance.hpp#L70>) ([contract L69](<src/maintenance.hpp#L69>)) — Require an expired launcher PID and a matching dead server before deleting a ready record.
-- [`cleanupTemporary`](<src/maintenance.hpp#L89>) ([contract L88](<src/maintenance.hpp#L88>)) — Sweep a bounded number of launcher leftovers in Carry's data root only. Fail closed on errors.
-- [`doctor`](<src/maintenance.hpp#L107>) ([contract L106](<src/maintenance.hpp#L106>)) — Print local facts only. Never load a model, start an engine, dump prompts or probe the network.
+- [`cleanupTemporary`](<src/maintenance.hpp#L89>) ([contract L88](<src/maintenance.hpp#L88>)) — Check the current and legacy launcher scratch locations. Leave all logs and other data alone.
+- [`doctor`](<src/maintenance.hpp#L111>) ([contract L110](<src/maintenance.hpp#L110>)) — Print local facts only. Never load a model, start an engine, dump prompts or probe the network.
 
 ### [src/memory_limit.hpp](<src/memory_limit.hpp>)
 
@@ -948,14 +994,17 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 
 ### [src/paths.hpp](<src/paths.hpp>)
 
-- [`portableAppRoot`](<src/paths.hpp#L18>) ([contract L17](<src/paths.hpp#L17>)) — Absolute directory containing the outer portable launcher, not the mounted AppImage.
-- [`cpuOnlyEdition`](<src/paths.hpp#L26>) ([contract L25](<src/paths.hpp#L25>)) — Read the packaged edition marker; CPU-only restrictions cannot be overridden by preferences.
-- [`portableTempRoot`](<src/paths.hpp#L35>) ([contract L34](<src/paths.hpp#L34>)) — Keep temporary state alongside the AppImage, or alongside the standalone project directory.
-- [`defaultDataRoot`](<src/paths.hpp#L41>) ([contract L40](<src/paths.hpp#L40>)) — Preserve separate CPU and full preferences inside a single removable outer directory.
-- [`dataRoot`](<src/paths.hpp#L46>) ([contract L45](<src/paths.hpp#L45>)) — Honor deliberate terminal overrides; otherwise never import an old preference directory.
-- [`ensureDataRoot`](<src/paths.hpp#L54>) ([contract L53](<src/paths.hpp#L53>)) — Check the managed location, refusing symbolic temp roots and reporting creation failures.
-- [`enginePackRoot`](<src/paths.hpp#L69>) ([contract L68](<src/paths.hpp#L68>)) — Keep newly installed engines outside disposable state; explicit CARRY_DATA is intentional.
-- [`engineReadRoots`](<src/paths.hpp#L73>) ([contract L72](<src/paths.hpp#L72>)) — Enumerate existing legacy asset stores read-only, with the permanent pack always first.
+- [`portableAppRoot`](<src/paths.hpp#L21>) ([contract L20](<src/paths.hpp#L20>)) — Absolute directory containing the outer portable launcher, not the mounted AppImage.
+- [`cpuOnlyEdition`](<src/paths.hpp#L29>) ([contract L28](<src/paths.hpp#L28>)) — Read the packaged edition marker; CPU-only restrictions cannot be overridden by preferences.
+- [`portableTempRoot`](<src/paths.hpp#L38>) ([contract L37](<src/paths.hpp#L37>)) — Keep temporary state alongside the AppImage, or alongside the standalone project directory.
+- [`defaultDataRoot`](<src/paths.hpp#L44>) ([contract L43](<src/paths.hpp#L43>)) — Preserve separate CPU and full preferences inside a single removable outer directory.
+- [`dataRoot`](<src/paths.hpp#L49>) ([contract L48](<src/paths.hpp#L48>)) — Honor deliberate terminal overrides; otherwise never import an old preference directory.
+- [`activityRoot`](<src/paths.hpp#L57>) ([contract L56](<src/paths.hpp#L56>)) — For a packaged app, always keep logs beside the outer image, even with custom settings.
+- [`privateDirectory`](<src/paths.hpp#L63>) ([contract L62](<src/paths.hpp#L62>)) — Create a private state directory and reject links instead of redirecting user data.
+- [`ensureLogs`](<src/paths.hpp#L69>) ([contract L68](<src/paths.hpp#L68>)) — All runtime logs use the same visible directory. Never fall back to a host log folder.
+- [`ensureDataRoot`](<src/paths.hpp#L74>) ([contract L73](<src/paths.hpp#L73>)) — Prepare the active state directory, refusing symbolic temp roots.
+- [`enginePackRoot`](<src/paths.hpp#L84>) ([contract L83](<src/paths.hpp#L83>)) — Keep newly installed engines outside disposable state; explicit CARRY_DATA is intentional.
+- [`engineReadRoots`](<src/paths.hpp#L88>) ([contract L87](<src/paths.hpp#L87>)) — Enumerate existing legacy asset stores read-only, with the permanent pack always first.
 
 ### [src/picker.hpp](<src/picker.hpp>)
 
@@ -1006,6 +1055,28 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 - [`ToolProgress::allows`](<src/progress.hpp#L62>) ([contract L61](<src/progress.hpp#L61>)) — Enforce failure and repetition guards independently of explicit refusals.
 - [`ToolProgress::record`](<src/progress.hpp#L68>) ([contract L67](<src/progress.hpp#L67>)) — Remember failures and refusals from dispatcher status alone.
 
+### [src/project.hpp](<src/project.hpp>)
+
+- [`ProjectStore::indexFor`](<src/project.hpp#L35>) ([contract L34](<src/project.hpp#L34>)) — Use a compact filename only as an index. Verify the complete directory in the record.
+- [`ProjectStore::readFile`](<src/project.hpp#L42>) ([contract L41](<src/project.hpp#L41>)) — Read bounded regular files without following symlinks or blocking on devices.
+- [`ProjectStore::publish`](<src/project.hpp#L58>) ([contract L57](<src/project.hpp#L57>)) — Replace a single state or log file without writing through an existing link.
+- [`ProjectStore::ProjectStore`](<src/project.hpp#L75>) ([contract L74](<src/project.hpp#L74>)) — Lock the state directory during a short read-modify-write, creating it only on opt-in.
+- [`ProjectStore::value`](<src/project.hpp#L94>) ([contract L93](<src/project.hpp#L93>)) — Return printable metadata or an empty string for a missing field.
+- [`ProjectStore::put`](<src/project.hpp#L98>) ([contract L97](<src/project.hpp#L97>)) — Store a bounded description or an explicit terminal note, never arbitrary tool output.
+- [`ProjectStore::save`](<src/project.hpp#L102>) ([contract L101](<src/project.hpp#L101>)) — Persist the exact folder and opt-in flag alongside the latest task and note.
+- [`ProjectStore::stamp`](<src/project.hpp#L109>) ([contract L108](<src/project.hpp#L108>)) — Format sortable UTC timestamps for display and the rolling retention window.
+- [`ProjectStore::audit`](<src/project.hpp#L114>) ([contract L113](<src/project.hpp#L113>)) — Keep up to 500 metadata-only lines for 30 days. Never retain command arguments.
+- [`ProjectStore::refresh`](<src/project.hpp#L135>) ([contract L134](<src/project.hpp#L134>)) — Recover abandoned work on project open without restarting any command.
+- [`ProjectStore::status`](<src/project.hpp#L150>) ([contract L149](<src/project.hpp#L149>)) — Store independent task and job statuses, associating running work with this process.
+- [`ProjectStore::summary`](<src/project.hpp#L156>) ([contract L155](<src/project.hpp#L155>)) — Show only the current project's handover, without prompts, commands or raw output.
+- [`ProjectStore::forget`](<src/project.hpp#L165>) ([contract L164](<src/project.hpp#L164>)) — Erase only the matching project's state and log, after terminal confirmation.
+- [`withProject`](<src/project.hpp#L178>) ([contract L176](<src/project.hpp#L176>)) — Reporting a storage failure must never replay or invalidate an already performed action.
+- [`legacyCheckpoint`](<src/project.hpp#L186>) ([contract L185](<src/project.hpp#L185>)) — Only the exact original project may show or remove its legacy checkpoint.
+- [`projectConfirm`](<src/project.hpp#L195>) ([contract L194](<src/project.hpp#L194>)) — Require a positive answer in the active terminal conversation. Enter always declines.
+- [`resumeProject`](<src/project.hpp#L204>) ([contract L203](<src/project.hpp#L203>)) — Preview one handover without holding a storage lock during user input. Never replay a task.
+- [`projectCommand`](<src/project.hpp#L228>) ([contract L227](<src/project.hpp#L227>)) — Handle user-only memory settings and display the selected folder's bounded action log.
+- [`logTerminalAction`](<src/project.hpp#L270>) ([contract L269](<src/project.hpp#L269>)) — Record a direct terminal action without retaining its arguments, input or output.
+
 ### [src/server.hpp](<src/server.hpp>)
 
 - [`Usage::read`](<src/server.hpp#L28>) ([contract L26](<src/server.hpp#L26>)) — Parse budget-probe output rows for Host and the requested device. Reject duplicate/malformed/missing rows; populate MiB counters only for the expected format.
@@ -1016,14 +1087,14 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 - [`Plan::withExpertCache`](<src/server.hpp#L209>) ([contract L206](<src/server.hpp#L206>)) — Build a separate expert-cache candidate at the already fitted context. Keep all experts in RAM; allocate only remaining VRAM (including a safety margin),…
 - [`Server::rejectCpuRefit`](<src/server.hpp#L255>) ([contract L254](<src/server.hpp#L254>)) — Keep a failed CPU refinement disabled for this model until the next process.
 - [`Server::rejectExpertCache`](<src/server.hpp#L257>) ([contract L256](<src/server.hpp#L256>)) — Disable the optional cache for this model in this session, not in saved preferences.
-- [`Server::expertCacheReady`](<src/server.hpp#L263>) ([contract L261](<src/server.hpp#L261>)) — Verify that llama actually allocated its optional expert cache, not merely accepted flags. A private per-process server log is never returned to the model.
-- [`Server::newKey`](<src/server.hpp#L276>) ([contract L275](<src/server.hpp#L275>)) — Generate a fresh per-session local API key; never reuse an old child endpoint key.
-- [`Server::release`](<src/server.hpp#L286>) ([contract L284](<src/server.hpp#L284>)) — Clear owned endpoint/socket and ready-file state, auth and active context/cache globals. Does not kill a process; stop/running handle child lifecycle.
-- [`Server::startStrata`](<src/server.hpp#L301>) ([contract L300](<src/server.hpp#L300>)) — Launch one Strata adapter under Carry's verified RAM cap, then check the private ready file.
+- [`Server::expertCacheReady`](<src/server.hpp#L262>) ([contract L261](<src/server.hpp#L261>)) — Verify expert allocation using this process's private portable log.
+- [`Server::newKey`](<src/server.hpp#L275>) ([contract L274](<src/server.hpp#L274>)) — Generate a fresh per-session local API key; never reuse an old child endpoint key.
+- [`Server::release`](<src/server.hpp#L285>) ([contract L283](<src/server.hpp#L283>)) — Clear owned endpoint, temporary log, ready file, auth and active context/cache globals. Does not kill a process; stop/running handle child lifecycle.
+- [`Server::startStrata`](<src/server.hpp#L300>) ([contract L299](<src/server.hpp#L299>)) — Start a memory-limited Strata adapter with logs beside the portable launcher.
 - [`Server::~Server`](<src/server.hpp#L371>) ([contract L370](<src/server.hpp#L370>)) — Stop only the managed child and release owned connection resources on destruction.
 - [`Server::stop`](<src/server.hpp#L374>) ([contract L372](<src/server.hpp#L372>)) — Terminate/reap the managed server, escalating after bounded wait, clean Strata group and release endpoints. Never kill an external API process.
 - [`Server::running`](<src/server.hpp#L394>) ([contract L392](<src/server.hpp#L392>)) — Check/reap the managed server pid without blocking. Clear stale owned resources on exit; false for external API (no owned pid).
-- [`Server::start`](<src/server.hpp#L405>) ([contract L404](<src/server.hpp#L404>)) — Launch a fitted local server with private auth and a RAM cap. Paging and CPU refit require a scope.
+- [`Server::start`](<src/server.hpp#L405>) ([contract L404](<src/server.hpp#L404>)) — Start a memory-limited server with private auth and an optional portable expert log.
 
 ### [src/source_view.hpp](<src/source_view.hpp>)
 
@@ -1069,7 +1140,7 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 - [`allowNemoCacheGrowth`](<src/strata_adapter.hpp#L23>) ([contract L22](<src/strata_adapter.hpp#L22>)) — Allow automatic cache expansion only when even the server's upper bound fits in RAM (MiB).
 - [`strataLabel`](<src/strata_adapter.hpp#L31>) ([contract L30](<src/strata_adapter.hpp#L30>)) — Use the installed profile name for planning, loading and cancellation feedback.
 - [`StrataPlan::StrataPlan`](<src/strata_adapter.hpp#L39>) ([contract L38](<src/strata_adapter.hpp#L38>)) — Plan the selected GGUF against Carry's host snapshot, preserving separate context overrides.
-- [`StrataPlan::command`](<src/strata_adapter.hpp#L73>) ([contract L72](<src/strata_adapter.hpp#L72>)) — Build the installed launcher's private ready-file protocol without passing secrets in argv.
+- [`StrataPlan::command`](<src/strata_adapter.hpp#L73>) ([contract L72](<src/strata_adapter.hpp#L72>)) — Keep the trial launcher's log in the portable logs directory and the ordinary profile in place.
 - [`StrataPlan::configureChild`](<src/strata_adapter.hpp#L79>) ([contract L78](<src/strata_adapter.hpp#L78>)) — Apply only this child profile's settings, including the SM75 chunked-prefill workaround.
 - [`StrataPlan::completionOptions`](<src/strata_adapter.hpp#L94>) ([contract L93](<src/strata_adapter.hpp#L93>)) — Keep the optional Strata completion reserve local to requests sent over this adapter.
 - [`StrataPlan::validate`](<src/strata_adapter.hpp#L101>) ([contract L100](<src/strata_adapter.hpp#L100>)) — Check the engine's actual context and cache before allowing the first generation.
@@ -1115,19 +1186,20 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 - [`fittedOutput`](<src/tuning.hpp#L18>) ([contract L12](<src/tuning.hpp#L12>)) — Compute a generation ceiling, not a required response length. @param context Fitted total context tokens; <=0 means unknown external API. @param cap…
 - [`parseOutput`](<src/tuning.hpp#L25>) ([contract L24](<src/tuning.hpp#L24>)) — Parse auto/0 or explicit 16,000..200,000 token ceiling; reject invalid or trailing input.
 - [`Tuning::automatic`](<src/tuning.hpp#L41>) ([contract L39](<src/tuning.hpp#L39>)) — Report whether threads/context/layers/temperature use the AutoFit defaults; output may be independently overridden.
-- [`Tuning::read`](<src/tuning.hpp#L44>) ([contract L42](<src/tuning.hpp#L42>)) — Read a single preference line with range checks and legacy yolo/output migration. No effect on unrecognized keys. Only verify=1 enables optional post-write…
-- [`Tuning::write`](<src/tuning.hpp#L66>) ([contract L64](<src/tuning.hpp#L64>)) — Serialize tuning, verification and mode settings using stable keys. Caller owns atomic file replacement.
-- [`Tuning::temperature`](<src/tuning.hpp#L70>) ([contract L69](<src/tuning.hpp#L69>)) — Convert stored sampling temperature hundredths into two-decimal display text.
+- [`Tuning::read`](<src/tuning.hpp#L43>) ([contract L42](<src/tuning.hpp#L42>)) — Read one preference line. Legacy consult wins over decisions, then yolo, in any order.
+- [`Tuning::write`](<src/tuning.hpp#L64>) ([contract L63](<src/tuning.hpp#L63>)) — Write one decisions key after migration. The caller owns atomic replacement.
+- [`Tuning::temperature`](<src/tuning.hpp#L68>) ([contract L67](<src/tuning.hpp#L67>)) — Convert stored sampling temperature hundredths into two-decimal display text.
 
 ### [src/turn.hpp](<src/turn.hpp>)
 
-- [`setStepLimit`](<src/turn.hpp#L17>) ([contract L16](<src/turn.hpp#L16>)) — Set the session repeat limit from a decimal terminal argument in the range 1 to 64.
-- [`TurnControl`](<src/turn.hpp#L25>) ([contract L24](<src/turn.hpp#L24>)) — Coordinate terminal updates and compaction within one live, scoped agent request.
-- [`TurnControl::record`](<src/turn.hpp#L30>) ([contract L29](<src/turn.hpp#L29>)) — Append human input as conversation only. Merge adjacent user messages for strict templates.
-- [`TurnControl::TurnControl`](<src/turn.hpp#L41>) ([contract L40](<src/turn.hpp#L40>)) — Steer only in a visible interactive session, never on a pipe or a one-shot invocation.
-- [`TurnControl::collect`](<src/turn.hpp#L46>) ([contract L45](<src/turn.hpp#L45>)) — Check once without waiting and combine queued lines in submission order.
-- [`TurnControl::watch`](<src/turn.hpp#L60>) ([contract L59](<src/turn.hpp#L59>)) — Enable cancellation of a pending model proposal only while Carry owns the terminal.
-- [`TurnControl::compact`](<src/turn.hpp#L63>) ([contract L62](<src/turn.hpp#L62>)) — Compact whole turns while retaining the task and every subsequent terminal correction.
+- [`setStepLimit`](<src/turn.hpp#L18>) ([contract L17](<src/turn.hpp#L17>)) — Set the session repeat limit from a decimal terminal argument in the range 1 to 64.
+- [`TurnControl`](<src/turn.hpp#L26>) ([contract L25](<src/turn.hpp#L25>)) — Coordinate terminal updates and compaction within one live, scoped agent request.
+- [`TurnControl::record`](<src/turn.hpp#L31>) ([contract L30](<src/turn.hpp#L30>)) — Append human input as conversation only. Merge adjacent user messages for strict templates.
+- [`TurnControl::TurnControl`](<src/turn.hpp#L42>) ([contract L41](<src/turn.hpp#L41>)) — Steer only in a visible interactive session, never on a pipe or a one-shot invocation.
+- [`TurnControl::collect`](<src/turn.hpp#L47>) ([contract L46](<src/turn.hpp#L46>)) — Check once without waiting and combine queued lines in submission order.
+- [`TurnControl::watch`](<src/turn.hpp#L61>) ([contract L60](<src/turn.hpp#L60>)) — Enable cancellation of a pending model proposal only while Carry owns the terminal.
+- [`TurnControl::removeHandover`](<src/turn.hpp#L64>) ([contract L63](<src/turn.hpp#L63>)) — Remove the confirmed attachment at the live task index, preserving merged user updates.
+- [`TurnControl::compact`](<src/turn.hpp#L75>) ([contract L74](<src/turn.hpp#L74>)) — Compact whole turns while retaining the task and every subsequent terminal correction.
 
 ### [src/vision.hpp](<src/vision.hpp>)
 
@@ -1151,14 +1223,14 @@ Select a tool for its schema. Line links show name checks in `Agent::run`, inclu
 - [`WindowManager::prepare`](<src/windows.hpp#L163>) ([contract L162](<src/windows.hpp#L162>)) — Create a private tmux endpoint, never using or inspecting the user's global tmux server.
 - [`WindowManager::manifest`](<src/windows.hpp#L259>) ([contract L258](<src/windows.hpp#L258>)) — Write one private, non-executable exact-argv manifest; no model text enters tmux syntax.
 - [`WindowManager::control`](<src/windows.hpp#L277>) ([contract L276](<src/windows.hpp#L276>)) — Address only the manager's private server using exact arguments.
-- [`WindowManager::get`](<src/windows.hpp#L284>) ([contract L283](<src/windows.hpp#L283>)) — Resolve a Carry-owned ID; unknown or closed sessions cannot receive actions.
+- [`WindowManager::get`](<src/windows.hpp#L284>) ([contract L283](<src/windows.hpp#L283>)) — Resolve only sessions belonging to the currently selected project.
 - [`WindowManager::reap`](<src/windows.hpp#L290>) ([contract L289](<src/windows.hpp#L289>)) — Update only a tracked child PID, retaining its exit status and never targeting arbitrary PIDs.
 - [`WindowManager::stopProcess`](<src/windows.hpp#L298>) ([contract L297](<src/windows.hpp#L297>)) — Stop a still-owned process group. If an app detached, no unknown process is targeted.
 - [`WindowManager::start`](<src/windows.hpp#L306>) ([contract L305](<src/windows.hpp#L305>)) — Launch an already approved exact program in a new GUI window or private terminal.
 - [`WindowManager::startTty`](<src/windows.hpp#L348>) ([contract L347](<src/windows.hpp#L347>)) — Start one terminal-user approved Bash command in a dedicated human-only terminal.
 - [`WindowManager::privateExitCode`](<src/windows.hpp#L355>) ([contract L354](<src/windows.hpp#L354>)) — Read the bounded numeric exit receipt of the original private command, never pane contents.
 - [`WindowManager::status`](<src/windows.hpp#L370>) ([contract L369](<src/windows.hpp#L369>)) — Return state for the owned session; a GUI launcher exit does not prove a window closed.
-- [`WindowManager::list`](<src/windows.hpp#L391>) ([contract L390](<src/windows.hpp#L390>)) — Enumerate only Carry-owned session IDs; no screen contents or global desktop discovery.
+- [`WindowManager::list`](<src/windows.hpp#L391>) ([contract L390](<src/windows.hpp#L390>)) — List only windows owned by this session in the selected project.
 - [`WindowManager::sensitive`](<src/windows.hpp#L397>) ([contract L396](<src/windows.hpp#L396>)) — Suppress whole snapshots with likely authentication or credential content; never log raw panes.
 - [`WindowManager::guiBridge`](<src/windows.hpp#L406>) ([contract L404](<src/windows.hpp#L404>)) — Optional AT-SPI bridge. Identify only the exact live child PID; never read text values, credentials, foreign embedded applications or use global…
 - [`WindowManager::guiCall`](<src/windows.hpp#L527>) ([contract L526](<src/windows.hpp#L526>)) — Refresh the live process identity and run the bounded host accessibility adapter.

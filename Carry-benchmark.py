@@ -13,10 +13,10 @@
 # ├─ locate | L119 | contract L120
 # ├─ pick_image | L138 | contract L139
 # ├─ prepare_image | L151 | contract L152
-# ├─ local_runtime | L184 | contract L185
-# ├─ main | L194 | contract L195
-# ├─ benchmark | L224 | contract L225
-# └─ cli | L313 | contract L314
+# ├─ local_runtime | L183 | contract L184
+# ├─ main | L193 | contract L194
+# ├─ benchmark | L223 | contract L224
+# └─ cli | L319 | contract L320
 # END CARRY SOURCE MAP
 """Run Carry's real AutoFit/engine selection, then measure one 8192-token generation."""
 import argparse
@@ -149,7 +149,7 @@ def pick_image(root, explicit, edition):
     raise ValueError(f"No {name} found in dist/candidates or dist. Build it or use --appimage PATH.")
 
 def prepare_image(image, edition, stack, require_sidecar=True):
-    """Verify local release SHA, extract that exact image privately, and check its edition."""
+    """Verify the local release and extract it without a separate host-side log."""
     if not image.is_file() or not os.access(image, os.X_OK):
         raise ValueError(f"AppImage is missing or not executable: {image}")
     sidecar = image.with_name(image.name+".sha256")
@@ -165,10 +165,9 @@ def prepare_image(image, edition, stack, require_sidecar=True):
     tmp = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="carry-bench-image-")))
     print(f"Selected AppImage: {image}\nSHA-256: {actual}", flush=True)
     print("Extracting its runtime for the benchmark (no changes to the image)...", flush=True)
-    with (tmp/"extract.log").open("w") as log:
-        proc=subprocess.run([str(image),"--appimage-extract"],cwd=tmp,
-                            stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,
-                            env={k:v for k,v in os.environ.items() if k!="APPIMAGE_EXTRACT_AND_RUN"})
+    proc=subprocess.run([str(image),"--appimage-extract"],cwd=tmp,
+                        stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT,
+                        env={k:v for k,v in os.environ.items() if k!="APPIMAGE_EXTRACT_AND_RUN"})
     runtime=tmp/"squashfs-root"
     if proc.returncode or not (runtime/"carry-edition").is_file():
         raise ValueError(f"AppImage extraction or edition marker failed (exit {proc.returncode}).")
@@ -222,7 +221,7 @@ def main(prefer_image=False):
         return benchmark(a,root,runtime,edition,image,image_hash)
 
 def benchmark(a,root,runtime,edition,image,image_hash):
-    """Measure the existing 8192-token workload using the selected runtime."""
+    """Measure the existing workload, separating portable logs from permanent benchmark results."""
     outer=image.parent if image else runtime.parent
     temporary=outer/"TempFiles Carry"
     fallback=temporary/"cpu" if edition=="cpu" else temporary
@@ -235,6 +234,13 @@ def benchmark(a,root,runtime,edition,image,image_hash):
     date=dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%SZ")
     results=root/"benchmarks";results.mkdir(exist_ok=True)
     run_dir=results/(date+"-"+uuid.uuid4().hex[:6]);run_dir.mkdir(mode=0o700)
+    logs=temporary/"logs"
+    for folder in (temporary,logs):
+        if folder.is_symlink(): raise ValueError(f"Unsafe log directory: {folder}")
+        folder.mkdir(mode=0o700,exist_ok=True)
+    log_dir=logs/("benchmark-"+run_dir.name)
+    log_dir.mkdir(mode=0o700)
+    print(f"Logs: {log_dir}")
     before=hardware();peaks={};sample(peaks)
     st=model.stat()
     receipt=dict(benchmark="Carry GGUF 8192 v2",reference_filename=model.name==REFERENCE,timestamp_utc=date,hardware=before,
@@ -259,12 +265,12 @@ def benchmark(a,root,runtime,edition,image,image_hash):
         else:env.pop("APPIMAGE",None)
         if edition in ("cpu","full"):env["CARRY_EDITION"]=edition
         else:env.pop("CARRY_EDITION",None)
-        with (run_dir/"build.log").open("w") as log:
+        with (log_dir/"build.log").open("w") as log:
             subprocess.run(["make","--no-print-directory","carry-benchmark-helper"],
                            cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
         print("Benchmark helper built. Loading model with Carry's default AutoFit...")
         raw=run_dir/"engine.json"
-        with (run_dir/"engine.log").open("w") as log:
+        with (log_dir/"engine.log").open("w") as log:
             proc=subprocess.Popen([str(binary),str(model),PROMPT,str(raw)],cwd=root,env=env,
                 stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
             tick=time.monotonic()

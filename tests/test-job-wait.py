@@ -1,5 +1,6 @@
 """Quiet supervised jobs are not tool loops; real repeated completed observations still stop."""
 import http.server
+import pexpect
 import json
 import os
 from pathlib import Path
@@ -28,7 +29,15 @@ class Mock(http.server.BaseHTTPRequestHandler):
         self.send_response(200);self.end_headers()
         last=req["messages"][-1]
         name=None;args={}
-        if last["role"]=="user":
+        if mode=="follow":
+            if last["role"]=="user" and last["content"]=="start fixture":
+                name="job_start"
+                args={"command":"printf FIRST; while ! test -f finish; do sleep 0.1; done; printf '%032471d' 0; printf LAST >&2; exit 7"}
+            elif last["role"]=="user":
+                name="job_status";args={"id":job_id}
+            elif json.loads(last["content"])["tool"]=="job_start":
+                job_id=re.search(r"Job (\d+) running",json.loads(last["content"])["data"]).group(1)
+        elif last["role"]=="user":
             name="job_start";args={"command":"sleep 18; printf DONE > report.txt; printf JOB_FINISHED" if mode=="quiet" else "printf DONE"}
         else:
             result=json.loads(last["content"])
@@ -73,5 +82,37 @@ with tempfile.TemporaryDirectory() as d:
                              text=True,capture_output=True,timeout=15)
             assert r.returncode==0 and "Loop guard: skipped after 64" in r.stderr
             assert 65<=polls<=66,polls
+            # A user snapshot and an interrupted follow must leave the model's view intact.
+            mode="follow"
+            child=pexpect.spawn(str(exe),cwd=d,env=env,encoding="utf-8",timeout=12)
+            try:
+                child.expect_exact("Q back");child.send("\n")
+                child.expect_exact("Carry > ")
+                child.sendline("/jobs follow");child.expect_exact("No supervised job.")
+                child.expect_exact("Carry > ")
+                child.sendline("/work start fixture")
+                child.expect_exact("[Approval]");child.expect_exact("Proceed [y/N]: ")
+                child.sendline("y");child.expect_exact("Carry > ")
+                child.sendline("/jobs follow");child.expect_exact("Untrusted output:")
+                child.expect_exact("FIRST");child.sendcontrol("c")
+                child.expect_exact("still supervised");child.expect_exact("Carry > ")
+                child.sendline("/jobs");child.expect_exact("FIRST");child.expect_exact("Carry > ")
+                child.sendline("/read job status");child.expect_exact("Carry > ")
+                result=json.loads(requests[-1]["messages"][-1]["content"])
+                assert result["data"].endswith("FIRST"),result
+                child.sendline("/jobs follow");child.expect_exact("Untrusted output:")
+                child.expect_exact("FIRST")
+                (p/"finish").touch()
+                child.expect_exact("20480 bytes omitted");child.expect_exact("LAST")
+                child.expect_exact("exit code 7");child.expect_exact("Carry > ")
+                child.sendline("/jobs");child.expect_exact("exit code 7")
+                child.expect_exact("20480 bytes omitted");child.expect_exact("LAST")
+                child.expect_exact("Carry > ")
+                child.sendline("/read job status");child.expect_exact("Carry > ")
+                result=json.loads(requests[-1]["messages"][-1]["content"])
+                assert result["status"]=="error" and result["exit_code"]==7
+                assert result["data"].endswith("LAST") and "20480 bytes omitted" in result["data"]
+                child.sendline("/exit");child.expect(pexpect.EOF)
+            finally:child.close(force=True)
         finally:srv.shutdown();worker.join()
-print("PASS: quiet 18-second real job completes despite repeated unchanged status, independent read works, and repetition after completion remains blocked.")
+print("PASS: quiet job, repeat limit, follow, Ctrl-C and independent output including final error.")
